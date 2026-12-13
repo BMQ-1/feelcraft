@@ -102,25 +102,31 @@ Most UI prompts either dump vague aesthetic advice or force one rigid house styl
 
 ## Quick Install
 
+Install globally with **zero cloning** — every method below pulls Feelcraft directly from GitHub:
+
 ```bash
 # Universal CLI (installs across your coding agents)
 npx skills add BMQ-1/feelcraft -g
 ```
 
-**macOS / Linux / Git Bash** (auto-detects Antigravity, Codex, Claude Code &amp; `.agents`):
+**macOS / Linux / Git Bash** (auto-detects Antigravity, Codex, Claude Code, Cursor &amp; `.agents`):
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/BMQ-1/feelcraft/main/install.sh | bash
 ```
 
-**Windows PowerShell:**
+**Windows PowerShell** (auto-detects Antigravity, Codex, Claude Code, Cursor &amp; `.agents`):
 
 ```powershell
 irm https://raw.githubusercontent.com/BMQ-1/feelcraft/main/install.ps1 | iex
 ```
 
-**Universal Drop-In Rules (`.cursor/rules/feelcraft.mdc`, `CLAUDE.md`, `AGENTS.md`):**
-Copy [feelcraft/adapters/UNIVERSAL-ADAPTERS.md](./feelcraft/adapters/UNIVERSAL-ADAPTERS.md) into any workspace when your agent does not natively load `SKILL.md` directories.
+**Zero-Clone Rules Drop-In (`CLAUDE.md`, `AGENTS.md`, `.cursor/rules/feelcraft.mdc`, web/IDE system prompts):**
+Open or copy [UNIVERSAL-ADAPTERS.md](./feelcraft/adapters/UNIVERSAL-ADAPTERS.md) directly from the [raw URL](https://raw.githubusercontent.com/BMQ-1/feelcraft/main/feelcraft/adapters/UNIVERSAL-ADAPTERS.md), or append it to your project rules in one line:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/BMQ-1/feelcraft/main/feelcraft/adapters/UNIVERSAL-ADAPTERS.md >> AGENTS.md
+```
 
 <details>
 <summary>Invocation examples (Antigravity, Claude Code, Codex, Cursor)</summary>

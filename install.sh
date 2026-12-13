@@ -32,6 +32,7 @@ install_to() {
 [ -d "$HOME/.gemini" ] && install_to "$HOME/.gemini/config/skills" "Antigravity"
 [ -d "$HOME/.codex" ]  && install_to "$HOME/.codex/skills" "OpenAI Codex"
 [ -d "$HOME/.claude" ] && install_to "$HOME/.claude/skills" "Claude Code"
+[ -d "$HOME/.cursor" ] && install_to "$HOME/.cursor/skills" "Cursor"
 install_to "$HOME/.agents/skills" "Universal (.agents)"
 
 echo ""

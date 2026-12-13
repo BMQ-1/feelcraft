@@ -1,5 +1,12 @@
 $ErrorActionPreference = "Stop"
 
+# Ensure TLS 1.2 on Windows PowerShell 5.1 (no-op / safe on PowerShell 7+)
+try {
+    [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+} catch {
+    # Ignore on runtimes where SecurityProtocol is managed automatically
+}
+
 $RepoZip = "https://github.com/BMQ-1/feelcraft/archive/refs/heads/main.zip"
 $TmpDir = Join-Path ([System.IO.Path]::GetTempPath()) ("feelcraft-" + [System.Guid]::NewGuid().ToString("N"))
 
@@ -7,7 +14,7 @@ try {
     New-Item -ItemType Directory -Path $TmpDir -Force | Out-Null
     $ZipPath = Join-Path $TmpDir "feelcraft.zip"
     Write-Host "Downloading Feelcraft..."
-    Invoke-WebRequest -Uri $RepoZip -OutFile $ZipPath
+    Invoke-WebRequest -Uri $RepoZip -OutFile $ZipPath -UseBasicParsing
     Expand-Archive -Path $ZipPath -DestinationPath $TmpDir -Force
 
     $SrcDir = Join-Path $TmpDir "feelcraft-main\feelcraft"
@@ -19,6 +26,7 @@ try {
         @{ Check = "$HOME\.gemini"; Dest = "$HOME\.gemini\config\skills\feelcraft"; Name = "Antigravity" },
         @{ Check = "$HOME\.codex";  Dest = "$HOME\.codex\skills\feelcraft";         Name = "OpenAI Codex" },
         @{ Check = "$HOME\.claude"; Dest = "$HOME\.claude\skills\feelcraft";        Name = "Claude Code" },
+        @{ Check = "$HOME\.cursor"; Dest = "$HOME\.cursor\skills\feelcraft";        Name = "Cursor" },
         @{ Check = $HOME;           Dest = "$HOME\.agents\skills\feelcraft";        Name = "Universal (.agents)" }
     )
 
