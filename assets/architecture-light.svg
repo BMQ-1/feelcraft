@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" fill="none">
+  <defs>
+    <pattern id="arch-grid-light" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#141518" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Outer Frame -->
+  <rect x="1" y="1" width="1198" height="318" rx="18" fill="#F8F9FA" stroke="#D9DDE4" stroke-width="1.5"/>
+  <rect x="2" y="2" width="1196" height="316" rx="17" fill="url(#arch-grid-light)"/>
+  <line x1="20" y1="2" x2="1180" y2="2" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="1"/>
+
+  <!-- Header Bar -->
+  <text x="40" y="38" fill="#4E525B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" letter-spacing="0.09em">FEELCRAFT v2.0 ARCHITECTURE</text>
+  <text x="1160" y="38" text-anchor="end" fill="#6E737E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" letter-spacing="0.06em">SCOPE &#8594; PASSES &#8594; KITS &#8594; AUDIT</text>
+  <line x1="40" y1="54" x2="1160" y2="54" stroke="#141518" stroke-opacity="0.09" stroke-width="1"/>
+
+  <!-- Connecting Hairlines & Arrows (Between 4 Cards) -->
+  <g stroke="#6E737E" stroke-opacity="0.6" stroke-width="1.5">
+    <line x1="286" y1="176" x2="332" y2="176"/>
+    <path d="M 326 171 L 333 176 L 326 181" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="578" y1="176" x2="624" y2="176"/>
+    <path d="M 618 171 L 625 176 L 618 181" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="870" y1="176" x2="916" y2="176"/>
+    <path d="M 910 171 L 917 176 L 910 181" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <circle cx="286" cy="176" r="3.5" fill="#E03C1F"/>
+  <circle cx="578" cy="176" r="3.5" fill="#E03C1F"/>
+  <circle cx="870" cy="176" r="3.5" fill="#E03C1F"/>
+
+  <!-- Card 1: Step 0 · Fast Path -->
+  <g transform="translate(40, 76)">
+    <rect x="0" y="0" width="246" height="204" rx="14" fill="#FFFFFF" stroke="#DCE0E7" stroke-width="1"/>
+    <text x="20" y="28" fill="#D93218" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="0.08em">01 &#183; ROUTE</text>
+    <text x="20" y="56" fill="#141518" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="18" font-weight="600">Step 0 &#183; Fast Path</text>
+    <text x="20" y="78" fill="#4E525B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5">Right-sized ceremony per task</text>
+
+    <g transform="translate(20, 98)">
+      <rect x="0" y="0" width="206" height="26" rx="6" fill="#F4F6F8" stroke="#E2E5EB" stroke-width="1"/>
+      <text x="10" y="17" fill="#141518" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600">Bug Fix</text>
+      <text x="196" y="17" text-anchor="end" fill="#6E737E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10">Tier 1 only</text>
+
+      <rect x="0" y="32" width="206" height="26" rx="6" fill="#F4F6F8" stroke="#E2E5EB" stroke-width="1"/>
+      <text x="10" y="49" fill="#141518" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600">Feature</text>
+      <text x="196" y="49" text-anchor="end" fill="#6E737E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10">Selected passes</text>
+
+      <rect x="0" y="64" width="206" height="26" rx="6" fill="#FFF5F3" stroke="#E03C1F" stroke-opacity="0.5" stroke-width="1"/>
+      <text x="10" y="81" fill="#141518" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600">Greenfield</text>
+      <text x="196" y="81" text-anchor="end" fill="#D93218" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10">All 6 passes</text>
+    </g>
+  </g>
+
+  <!-- Card 2: 6 Engineering Passes -->
+  <g transform="translate(332, 76)">
+    <rect x="0" y="0" width="246" height="204" rx="14" fill="#FFFFFF" stroke="#DCE0E7" stroke-width="1"/>
+    <text x="20" y="28" fill="#D93218" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="0.08em">02 &#183; EXECUTE</text>
+    <text x="20" y="56" fill="#141518" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="18" font-weight="600">6 Engineering Passes</text>
+    <text x="20" y="78" fill="#4E525B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5">Layered visual &amp; kinetic polish</text>
+
+    <g transform="translate(20, 98)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">
+      <rect x="0" y="0" width="99" height="26" rx="6" fill="#F4F6F8" stroke="#E2E5EB" stroke-width="1"/>
+      <text x="10" y="17" fill="#141518">1. Color</text>
+      <rect x="107" y="0" width="99" height="26" rx="6" fill="#F4F6F8" stroke="#E2E5EB" stroke-width="1"/>
+      <text x="117" y="17" fill="#141518">2. Type</text>
+
+      <rect x="0" y="32" width="99" height="26" rx="6" fill="#F4F6F8" stroke="#E2E5EB" stroke-width="1"/>
+      <text x="10" y="49" fill="#141518">3. Motor</text>
+      <rect x="107" y="32" width="99" height="26" rx="6" fill="#F4F6F8" stroke="#E2E5EB" stroke-width="1"/>
+      <text x="117" y="49" fill="#141518">4. Speed</text>
+
+      <rect x="0" y="64" width="99" height="26" rx="6" fill="#F4F6F8" stroke="#E2E5EB" stroke-width="1"/>
+      <text x="10" y="81" fill="#141518">5. Physics</text>
+      <rect x="107" y="64" width="99" height="26" rx="6" fill="#FFF5F3" stroke="#E03C1F" stroke-opacity="0.5" stroke-width="1"/>
+      <text x="117" y="81" fill="#D93218" font-weight="600">6. QA</text>
+    </g>
+  </g>
+
+  <!-- Card 3: Modular Kits -->
+  <g transform="translate(624, 76)">
+    <rect x="0" y="0" width="246" height="204" rx="14" fill="#FFFFFF" stroke="#DCE0E7" stroke-width="1"/>
+    <text x="20" y="28" fill="#D93218" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="0.08em">03 &#183; ASSEMBLE</text>
+    <text x="20" y="56" fill="#141518" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="18" font-weight="600">Modular Kits</text>
+    <text x="20" y="78" fill="#4E525B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5">6 Blueprints &#183; Core + Showcase</text>
+
+    <g transform="translate(20, 98)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">
+      <rect x="0" y="0" width="206" height="26" rx="6" fill="#F4F6F8" stroke="#E2E5EB" stroke-width="1"/>
+      <text x="10" y="17" fill="#141518">references/01..06.md</text>
+
+      <rect x="0" y="32" width="206" height="26" rx="6" fill="#F4F6F8" stroke="#E2E5EB" stroke-width="1"/>
+      <text x="10" y="49" fill="#4E525B">feelcraft.css + showcase</text>
+
+      <rect x="0" y="64" width="206" height="26" rx="6" fill="#F4F6F8" stroke="#E2E5EB" stroke-width="1"/>
+      <text x="10" y="81" fill="#4E525B">primitives.tsx (22 exports)</text>
+    </g>
+  </g>
+
+  <!-- Card 4: Dual Auditors -->
+  <g transform="translate(916, 76)">
+    <rect x="0" y="0" width="244" height="204" rx="14" fill="#FFFFFF" stroke="#DCE0E7" stroke-width="1"/>
+    <text x="20" y="28" fill="#D93218" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="0.08em">04 &#183; VERIFY</text>
+    <text x="20" y="56" fill="#141518" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="18" font-weight="600">Dual Auditors</text>
+    <text x="20" y="78" fill="#4E525B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5">Static AST + Live DOM checks</text>
+
+    <g transform="translate(20, 98)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">
+      <rect x="0" y="0" width="204" height="40" rx="8" fill="#FFF5F3" stroke="#E03C1F" stroke-opacity="0.5" stroke-width="1"/>
+      <circle cx="14" cy="20" r="4" fill="#E03C1F"/>
+      <text x="26" y="17" fill="#141518" font-weight="600">Hard Errors</text>
+      <text x="26" y="31" fill="#4E525B" font-size="10">A11y &#183; perf &#183; focus bugs</text>
+
+      <rect x="0" y="50" width="204" height="40" rx="8" fill="#F4F6F8" stroke="#E2E5EB" stroke-width="1"/>
+      <circle cx="14" cy="70" r="4" fill="#6E737E"/>
+      <text x="26" y="67" fill="#141518" font-weight="600">Advisories (0%)</text>
+      <text x="26" y="81" fill="#6E737E" font-size="10">Style hints &#183; no penalty</text>
+    </g>
+  </g>
+</svg>

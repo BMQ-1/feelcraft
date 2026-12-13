@@ -1,108 +1,228 @@
 <div align="center">
-  <img src="./feelcraft/logo.svg" width="96" height="96" alt="Feelcraft Logo" />
-  <h1>Feelcraft</h1>
-  <p>
-    <strong>Frontend design-engineering, interaction ergonomics &amp; &lt;300ms motion physics skill for AI coding agents.</strong><br />
-    Enforces universal accessibility, latency, and input standards while providing clean greenfield visual scaffolds.
-  </p>
-  <p>
-    <code>v1.1.0</code> · <code>MIT</code> · Works with <strong>Antigravity</strong>, <strong>Codex</strong>, <strong>Claude Code</strong>, <strong>Cursor</strong> &amp; <strong>Gemini CLI</strong>
-  </p>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" />
+  <img alt="Feelcraft v2.0 — Design-Engineering Skill for AI Coding Agents" src="./assets/hero-light.svg" width="100%" />
+</picture>
+
+<br />
+<br />
+
+<p>
+  <strong>Full-spectrum UI/UX design-engineering, fluid interaction physics, visual hierarchy &amp; WCAG 2.2 accessibility skill for AI coding agents.</strong>
+</p>
+
+<p>
+  <code>v2.0.0</code> &nbsp;&middot;&nbsp;
+  <code>MIT</code> &nbsp;&middot;&nbsp;
+  <code>WCAG 2.2 AA</code> &nbsp;&middot;&nbsp;
+  <code>Zero Dependencies</code> &nbsp;&middot;&nbsp;
+  <code>Claude &middot; Cursor &middot; Codex &middot; Antigravity</code>
+</p>
+
+<p>
+  <a href="#quick-install">Install</a> &nbsp;&middot;&nbsp;
+  <a href="#how-it-works">Fast Path</a> &nbsp;&middot;&nbsp;
+  <a href="#modular-blueprints--split-code-kits">Blueprints</a> &nbsp;&middot;&nbsp;
+  <a href="#split-code-kits">Code Kits</a> &nbsp;&middot;&nbsp;
+  <a href="#dual-auditors-static--live-dom">Auditors</a>
+</p>
+
+</div>
+
+<p align="center">
+  <img src="./assets/divider-kinematic.svg" width="100%" alt="" />
+</p>
+
+## Why Feelcraft v2.0
+
+Most UI prompts either dump vague aesthetic advice or force one rigid house style onto every product. Feelcraft separates **non-negotiable engineering &amp; accessibility standards** from **overrideable greenfield defaults** — so it never fights an established brand, design system, or editorial direction.
+
+| Universal Engineering Guardrails (Always Enforced) | Flexible Greenfield Defaults (Overrideable by Brand) |
+| :--- | :--- |
+| **WCAG 2.2 AA Contrast &amp; Use of Color** (`>= 4.5:1` normal, `>= 3.0:1` large; never color alone) | **Same-Hue Neutral Ramps** (`Graphite`, `Warm Stone`, `Deep Ink`) when no brand tokens exist |
+| **3 Independent A11y Media Queries** (`prefers-reduced-motion`, `prefers-reduced-transparency`, `prefers-contrast`) | **Single-Accent Budget** &amp; stepped luminance depth (honors green, purple, or playful brands) |
+| **Motor Ergonomics &amp; Touch Parity** (`>= 44×44px` touch / `36×36px` desktop, `:focus-visible`, `@media (hover: hover)`) | **Typography Weights** (`400–600` for dense `Operate` UI; `700–800` for editorial/display) |
+| **Interruptible Fluid Physics** (`< 300ms` compositor transitions, `grabOffset`, Apple momentum projection) | **Surface Mode &amp; Kinetic Motifs** (`Operate` quiet precision vs. `Showcase` focal craft) |
+| **Forgiving Inputs &amp; Safe Mutations** (Postel/Tesler inputs, `0ms` optimistic UI, `pagehide`/`beforeunload` undo flush) | **Lightweight `DESIGN.md` Extraction** (optional for multi-screen greenfield builds; skipped on tweaks) |
+
+<p align="center">
+  <img src="./assets/divider-contour.svg" width="100%" alt="" />
+</p>
+
+## Built for Every Surface
+
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/use-cases-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/use-cases-light.svg" />
+  <img alt="Feelcraft v2.0 Use-Case Bento across SaaS, Landing Pages, Mobile, E-Commerce, AI Chat, and Desktop/CLI" src="./assets/use-cases-light.svg" width="100%" />
+</picture>
 </div>
 
 <br />
 
-## Install
+| Surface | Default Mode | Primary Focus | Key Blueprints |
+| :--- | :--- | :--- | :--- |
+| **SaaS &amp; Dashboards** | `Operate` | Data tables, 8 sidebar architectures, `Cmd+K`, optimistic undo, zero-CLS skeletons | [03](./feelcraft/references/03-visual-hierarchy-and-materials.md) &middot; [04](./feelcraft/references/04-components-and-microinteractions.md) |
+| **Marketing &amp; Portfolios** | `Showcase` | `h1`/`h2 >= 1.5×` display hierarchy, `100svh` hero, optical logo balance, OG meta tags | [03](./feelcraft/references/03-visual-hierarchy-and-materials.md) &middot; [06](./feelcraft/references/06-kinetic-atlas.md) |
+| **Mobile Web &amp; Native** | `Operate` / `Showcase` | Thumb-zone Fitts, `100svh`/`100dvh`, swipe-back/sheets, rubber-banding, haptics, tap-to-top | [02](./feelcraft/references/02-fluid-physics-and-gestures.md) &middot; [05](./feelcraft/references/05-accessibility-and-surfaces.md) |
+| **E-Commerce &amp; Feeds** | `Operate` | Same-bounds skeletons, LQIP/BlurHash, sticky purchase bar, upfront total, eased image scrims | [03](./feelcraft/references/03-visual-hierarchy-and-materials.md) &middot; [04](./feelcraft/references/04-components-and-microinteractions.md) &middot; [05](./feelcraft/references/05-accessibility-and-surfaces.md) |
+| **AI / Chat / Agentic** | `Operate` | `< 50ms` ack, `isUserScrolledUp` stream lock, `Stop` abort, tool cards, transparent disclaimers | [01](./feelcraft/references/01-cognitive-and-ux-foundations.md) &middot; [05](./feelcraft/references/05-accessibility-and-surfaces.md) |
+| **Desktop Shells &amp; CLI/TUI** | `Operate` | Window safe zones, `120Hz` (`< 8ms`) frame budget, `< 50ms` terminal ack, `--dry-run` / `NO_COLOR` | [05](./feelcraft/references/05-accessibility-and-surfaces.md) |
+
+<p align="center">
+  <img src="./assets/divider-kinematic.svg" width="100%" alt="" />
+</p>
+
+## How It Works
+
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/architecture-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/architecture-light.svg" />
+  <img alt="Feelcraft v2.0 3-Tier Fast Path and 6-Pass Architecture" src="./assets/architecture-light.svg" width="100%" />
+</picture>
+</div>
+
+<br />
+
+### 3-Tier Fast Path (Zero Over-Ceremony)
+
+| Scope Tier | When to Use | What Feelcraft Runs |
+| :--- | :--- | :--- |
+| **1. Fast Fix** | 10-line bug fix, spacing tweak, or single component | Tier 1 Universal rules + only the 1–2 relevant passes. Skips `DESIGN.md`, routing, and Pass 6 ceremony. |
+| **2. Feature / Screen** | New page, flow, modal, or component redesign | Use-Case Routing + relevant passes + quick `375 / 768 / 1440px` &amp; keyboard check. |
+| **3. Greenfield / Audit** | New multi-screen app or full codebase review | All 6 passes (Color &amp; Materials, Typography &amp; Optical Craft, Ergonomics &amp; A11y, Perceived Speed, Fluid Physics, Additive Subtraction &amp; Visual QA) + static/DOM auditors. |
+
+<p align="center">
+  <img src="./assets/divider-contour.svg" width="100%" alt="" />
+</p>
+
+## Quick Install
 
 ```bash
 # Universal CLI (installs across your coding agents)
 npx skills add BMQ-1/feelcraft -g
 ```
 
-**Or one-line script** (auto-detects Antigravity, Codex, Claude Code &amp; `.agents`):
+**macOS / Linux / Git Bash** (auto-detects Antigravity, Codex, Claude Code &amp; `.agents`):
 
 ```bash
-# macOS / Linux / Git Bash
 curl -fsSL https://raw.githubusercontent.com/BMQ-1/feelcraft/main/install.sh | bash
 ```
 
+**Windows PowerShell:**
+
 ```powershell
-# Windows PowerShell
 irm https://raw.githubusercontent.com/BMQ-1/feelcraft/main/install.ps1 | iex
 ```
 
+**Universal Drop-In Rules (`.cursor/rules/feelcraft.mdc`, `CLAUDE.md`, `AGENTS.md`):**
+Copy [feelcraft/adapters/UNIVERSAL-ADAPTERS.md](./feelcraft/adapters/UNIVERSAL-ADAPTERS.md) into any workspace when your agent does not natively load `SKILL.md` directories.
+
 <details>
-<summary>Other options: Zero-terminal prompt, project-local install, or Cursor / AGENTS.md rules</summary>
+<summary>Invocation examples (Antigravity, Claude Code, Codex, Cursor)</summary>
 
-- **Ask your AI agent directly:**
-  > *"Install the Feelcraft skill from https://github.com/BMQ-1/feelcraft into my agent skills folder, then use feelcraft on this project."*
-- **Project-local only:** `npx skills add BMQ-1/feelcraft`
-- **Rules-only (`.cursor/rules/feelcraft.mdc`, `CLAUDE.md`, `AGENTS.md`):** Copy [UNIVERSAL-ADAPTERS.md](./feelcraft/adapters/UNIVERSAL-ADAPTERS.md).
-
-</details>
-
-### Use It
-
-- **Antigravity / Claude Code:** `/feelcraft` or *"Build a settings page using feelcraft"*
+- **Antigravity / Claude Code:** `/feelcraft` or *"Build a billing settings screen using feelcraft"*
 - **OpenAI Codex:** `$feelcraft` or *"Use $feelcraft to audit and polish this app"*
 - **Audit any codebase:** *"Run feelcraft in audit mode on this repo"*
+- **Project-local install:** `npx skills add BMQ-1/feelcraft`
+
+</details>
 
 <p align="center">
   <img src="./assets/divider-kinematic.svg" width="100%" alt="" />
 </p>
 
-## How Feelcraft Works
+## Modular Blueprints &amp; Split Code Kits
 
-Feelcraft separates **universal engineering &amp; accessibility standards** from **default greenfield visual scaffolds** so personal aesthetic rules never override an established brand or editorial system:
+### 6 Reference Blueprints
 
-1. **Universal Engineering Standards (Always Enforced)** — WCAG 2.2 AA contrast (`>= 4.5:1` normal / `>= 3.0:1` large text at `>= 24px` or `>= 18.66px` bold), `:focus-visible` rings, `>= 44×44px` (`36×36px` desktop) hit targets, `@media (hover: hover)` touch parity, `prefers-reduced-motion` safety, `< 300ms` compositor transitions (`transform`, `opacity`), Postel input forgiveness, and optimistic rollback with `pagehide`/`beforeunload` undo flushes.
-2. **Default Greenfield Visual Scaffolds (Overrideable by Brand)** — Low-chroma neutral ramps (`Graphite`, `Warm Stone`, `Deep Ink`), `4px` spacing rhythm, `400–600` dense UI weights (`700–800` for editorial/display), and optional kinetic motifs (`Operate` vs. `Showcase` mode) when no brand system is specified.
+| # | Blueprint | Focus | File |
+| :- | :--- | :--- | :--- |
+| **01** | **Cognitive &amp; UX Foundations** | Fitts, Hick, Miller, Doherty, Postel, Tesler auto-derivation, Goal Gradient, Aesthetic-Usability, 8 Design Foundations, Wayfinding 4Q, Additive Subtraction &amp; use-case playbook | [01-cognitive-and-ux-foundations.md](./feelcraft/references/01-cognitive-and-ux-foundations.md) |
+| **02** | **Fluid Physics &amp; Gestures** | Frequency-gated `< 300ms` timing, Apple spring presets &amp; exponential momentum projection, dimension-aware rubber-banding, `grabOffset`, interruptibility, `100svh`/`100dvh`, velocity-gated chrome &amp; theme switches | [02-fluid-physics-and-gestures.md](./feelcraft/references/02-fluid-physics-and-gestures.md) |
+| **03** | **Visual Hierarchy &amp; Materials** | Same-hue neutral ramps, `DESIGN.md` token extraction, "No Accidental Near-Matches", translucent glass + `mask-image` scroll fades, optical alignment &amp; logo balance, eased scrims, typography precision &amp; responsive layouts | [03-visual-hierarchy-and-materials.md](./feelcraft/references/03-visual-hierarchy-and-materials.md) |
+| **04** | **Components &amp; Micro-Interactions** | Data tables, forms/wizards (live password strength + 1s peek, explained disabled states), overlays, toast stacking, 8 sidebars, Undo Queue, OTP split, Safe Triangle, connected steppers, swipe-to-action, slide/type-to-confirm &amp; stack notes | [04-components-and-microinteractions.md](./feelcraft/references/04-components-and-microinteractions.md) |
+| **05** | **Accessibility &amp; Surfaces** | 3-query a11y, WCAG 1.4.1, landmarks, roving `tabindex`, `200%` zoom/`320px` reflow, RTL, vestibular/multimodal safety &amp; adapters for Mobile, API, CLI/TUI, AI/Chat, Desktop, SaaS, Landing &amp; E-Commerce | [05-accessibility-and-surfaces.md](./feelcraft/references/05-accessibility-and-surfaces.md) |
+| **06** | **Kinetic Craft Atlas** | Optional `Showcase` motifs (gliding pills, directional hovers, 6-wedge `atan2` radial wheels, rubber scrubbers, arc lift, shared-element container transforms), 8 context surfaces &amp; 5 battery-safe backdrops | [06-kinetic-atlas.md](./feelcraft/references/06-kinetic-atlas.md) |
+
+### Split Code Kits
+
+Core `Operate` tokens and primitives stay lean and cleanly separated from optional `Showcase` layers:
+
+| File | Layer | Contents |
+| :--- | :--- | :--- |
+| [feelcraft/SKILL.md](./feelcraft/SKILL.md) | Entry | 3-Tier Fast Path, 6-Pass workflow, Use-Case Routing Table, 11 LLM API-Trap Guardrails &amp; 25-row Quick Reference |
+| [feelcraft/resources/feelcraft.css](./feelcraft/resources/feelcraft.css) | Core CSS | 43 `--fc-*` tokens, same-hue ramps, `.fc-glass`, `.fc-scroll-fade`, 3-query a11y, bleed nav, eased scrims, `100svh`, tactile inputs &amp; theme switches |
+| [feelcraft/resources/feelcraft-showcase.css](./feelcraft/resources/feelcraft-showcase.css) | Showcase CSS | Optional layer: directional hover wipe, async submit pill, rubber scrubber, artboard stage &amp; 6-wedge radial wheel |
+| [feelcraft/examples/feelcraft-primitives.tsx](./feelcraft/examples/feelcraft-primitives.tsx) | Core TSX | 22 exports: Safe Triangle, `OtpInput`, `UndoMutationQueue`, `projectMomentum`, `rubberBandApple`, `relativeSpringVelocity`, `createVelocityTracker`, `computeGrabOffset`, `useVelocityChrome`, `useHoldToConfirm` &amp; theme switchers |
+| [feelcraft/examples/feelcraft-showcase.tsx](./feelcraft/examples/feelcraft-showcase.tsx) | Showcase TSX | 7 exports: ray-intersected directional hover (`detectBoxEntryEdge`, `bindDirectionalHover`), `computeRubberScrub` &amp; radial `atan2` wheel solvers |
+| [feelcraft/agents/openai.yaml](./feelcraft/agents/openai.yaml) | Manifest | OpenAI Codex UI metadata manifest |
 
 <p align="center">
   <img src="./assets/divider-contour.svg" width="100%" alt="" />
 </p>
 
-## Architecture (6 Blueprints)
+## Dual Auditors (Static + Live DOM)
 
-| Pillar | What It Covers | Reference |
-| :--- | :--- | :--- |
-| **Visual Foundations** | Greenfield neutral ramps, brand precedence, WCAG 2.2 AA contrast, `4px` grid, contextual typography, thin scrollbars, `appearance: none` controls, RTL &amp; focus rings | [05-visual-foundations.md](./feelcraft/references/05-visual-foundations.md) |
-| **Kinetic Craft Atlas** | Optional tactile micro-interactions (gliding pills, ray-intersected directional hovers, 6-wedge `atan2` radial wheels, rubber scrubbers, theme ripples), 8 context surfaces &amp; 5 battery-safe backdrops | [06-kinetic-atlas.md](./feelcraft/references/06-kinetic-atlas.md) |
-| **UX Laws** | Fitts's, Hick's, Miller's (`5–7` UI chunking), Doherty (`<400ms`), Postel's, Jakob's, Von Restorff, Focus Staging &amp; Peak-End | [01-cognitive-laws.md](./feelcraft/references/01-cognitive-laws.md) |
-| **Motion Physics** | Frequency gating, `<300ms` curves, `scale(0.97)` entrances, spring velocity handoff, `interpolate-size` accordions &amp; reduced-motion safety | [02-motion-physics.md](./feelcraft/references/02-motion-physics.md) |
-| **Product Engineering** | 20 product details (OTP paste-split, `Cmd+K`, SWR, `Idempotency-Key`, Safe Submenu Triangle, `tabular-nums`) &amp; 8 sidebar architectures | [03-expensive-details.md](./feelcraft/references/03-expensive-details.md) |
-| **Platform Adapters** | Tailored guidance for **Mobile** (SwiftUI/RN/Flutter), **Frontend-Supporting API Contracts**, **CLI/TUI**, **AI Streaming**, **Desktop** &amp; **QA Auditors** | [04-domain-adapters.md](./feelcraft/references/04-domain-adapters.md) |
+Feelcraft ships two zero-dependency auditors designed to catch real accessibility and physics bugs without punishing intentional brand aesthetics.
 
-<details>
-<summary>Included code kit: CSS tokens, TypeScript primitives &amp; skill manifests</summary>
+### 1. Static Heuristic Hint Scanner (`audit-feelcraft.mjs`)
 
-| File | Contents |
-| :--- | :--- |
-| [feelcraft/SKILL.md](./feelcraft/SKILL.md) | Compact (~9 KB), zero-repetition 5-Pass Build &amp; Audit workflow |
-| [feelcraft/resources/feelcraft.css](./feelcraft/resources/feelcraft.css) | CSS foundation (ramps, scrollbars, tactile inputs, theme ripple/crossfade, radial wheel &amp; kinetic primitives) |
-| [feelcraft/examples/feelcraft-primitives.tsx](./feelcraft/examples/feelcraft-primitives.tsx) | 13 TypeScript/React reference helpers (Safe Triangle, OTP Split, Undo Queue, Theme Ripple/Crossfade, Directional Hover, Radial `atan2` Solver) |
-| [feelcraft/agents/openai.yaml](./feelcraft/agents/openai.yaml) | OpenAI Codex UI metadata manifest |
+Scans plain CSS, CSS Modules, Tailwind v3/v4, React, Vue, Svelte, and HTML after stripping comments, and cleanly separates:
+- **Hard Errors (affect score):** Universal engineering &amp; accessibility bugs (`focus-ring-removed`, `transition-all`, `layout-animation`, `hover-only-trap`, `hover-font-weight`, `thin-small-text`, `animate-presence-sync`, `blocking-confirm`, `linear-spatial`, `scale-zero-entrance`).
+- **Advisory Hints (`0%` score penalty):** Contextual &amp; aesthetic leads (`100dvh`, `hover:scale-105`, `duration-500`, brand gradients/glows, tracked uppercase, emoji) reported for human judgment without tanking your score.
 
-</details>
+```bash
+node feelcraft/scripts/audit-feelcraft.mjs /path/to/your/project
+node feelcraft/scripts/audit-feelcraft.mjs /path/to/your/project --json
+```
+
+### 2. Live Browser DOM Inspector (`audit-dom-runtime.js`)
+
+Inject [feelcraft/scripts/audit-dom-runtime.js](./feelcraft/scripts/audit-dom-runtime.js) via Playwright `page.evaluate()`, Chrome DevTools, or Puppeteer to verify rendered hit targets, modern-CSS alpha-composited WCAG 2.2 AA contrast (`rgb()`, `oklch()`, `color-mix()`), `h1`/`h2` near-match ratios, prose measure (`> 80ch`), horizontal mobile overflow, wrapped `<button>` labels, thin small text (`< 400` at `< 14px`), concentric radii, chunky scrollbars, motion durations, and 3-query accessibility media support.
 
 <p align="center">
   <img src="./assets/divider-kinematic.svg" width="100%" alt="" />
 </p>
 
-## Automated Auditing
+## Deep Dives
 
-Run the comment-stripping static hint scanner against any codebase (scopes contextual signals to matching project features and deducts anti-pattern violations from the net score):
+<details>
+<summary>11 LLM API-Trap Guardrails (bugs AI coding agents repeatedly make)</summary>
 
-```bash
-node feelcraft/scripts/audit-feelcraft.mjs /path/to/your/project
-```
+1. **Motion `damping` != Apple damping ratio** — In Motion/Framer Motion, `damping` is a raw physics coefficient; use `{ type: 'spring', bounce: 0, duration: 0.4 }` by default and `bounce: 0.2` only after a flick.
+2. **Momentum projection != `v² / (2a)`** — Use Apple's exponential decay `(v / 1000) * d / (1 - d)` (`d = 0.998`) to pick snap targets.
+3. **CSS transitions / `@keyframes` break mid-flight interruptibility** — Use velocity-carrying springs starting from the live presentation transform for gesture-driven UI.
+4. **Never snap dragged elements to pointer center** — Preserve `grabOffset = e.clientY - rect.top` with `setPointerCapture`.
+5. **Never flush undo queues on `visibilitychange`** — Flush `keepalive: true` commits only on `pagehide`/`beforeunload` and roll back UI on `!res.ok`.
+6. **Never `scale()` dense small-text cards or shift hover `font-weight`** — Scaling `<= 13px` text blurs glyphs (image-only thumbnails are fine); `translate(-50%, -50%)` causes subpixel blur.
+7. **Reject accidental near-matches** — Adjacent widths, grays, radii, and `h1`/`h2` vs. body should be equal or clearly distinct (`>= 15%` / `>= 1.5×`).
+8. **Use `100svh` for scrollable mobile heroes (`100dvh` only for fixed app shells)** — Prevents address-bar scroll jump on landing pages while allowing pinned mobile chat/app shells.
+9. **Never animate arrow-key selection movement** — Set `transition: none` on keyboard-driven highlight moves in `Cmd+K` menus and listboxes.
+10. **Hover parent, move child (`.box:hover .box-inner`)** — Prevents hitbox flicker when translating elements on hover.
+11. **Use `AnimatePresence mode="popLayout"`, not `mode="sync"`** — Keeps in-place swaps layout-stable without jumping.
 
-For live web pages, inject [audit-dom-runtime.js](./feelcraft/scripts/audit-dom-runtime.js) via Playwright `page.evaluate()` or DevTools to measure rendered hit targets, alpha-composited WCAG 2.2 AA contrast (`>= 4.5:1` normal / `>= 3.0:1` large text at `>= 24px` or `>= 18.66px` bold), concentric radii, chunky scrollbars, and slow/infinite motion.
+</details>
+
+<details>
+<summary>What's new in Feelcraft v2.0.0</summary>
+
+- **Architecture &amp; Fast Path:** Reorganized into 6 zero-overlap blueprints (`01-`..`06-`), split Showcase CSS/TSX into dedicated optional files (`feelcraft-showcase.css`/`.tsx`), and added a **3-Tier Fast Path** + 6-surface Use-Case Routing Table in `SKILL.md`.
+- **Fluid Physics &amp; Gestures:** Added Apple spring presets, `projectMomentum(v, 0.998)`, dimension-aware `rubberBandApple`, `relativeSpringVelocity`, `createVelocityTracker`, `computeGrabOffset`, `useVelocityChrome`, and SSR guards across all helpers.
+- **Visual Hierarchy &amp; Optical Craft:** Added same-hue neutral gray discipline, `DESIGN.md` token extraction, 5 "No Accidental Near-Matches" rules, translucent glass + `mask-image` scroll fades, optical icon nudging, area-balanced logo strips, multi-stop eased scrims, negative-bleed active nav, `slashed-zero`, and `hanging-punctuation: first`.
+- **Production Components &amp; A11y:** Added Data Tables, Forms/Wizards (live password strength + 1s last-char peek, Tesler auto-derivation, explained disabled buttons), Overlays, Toast stacking, slide/type-to-confirm, E-Commerce/AI/Mobile surface checklists, WCAG 1.4.1 Use of Color, and 3 independent a11y media queries.
+- **Smarter, Quieter Auditors:** Upgraded `audit-feelcraft.mjs` with Hard Errors vs. `0%`-penalty Advisory Hints and frontend-file gating; upgraded `audit-dom-runtime.js` with modern CSS Color 4 (`oklch`/`color-mix`) parsing, mobile overflow, wrapped button, and thin-text checks.
+
+</details>
 
 ---
 
 ## Credits &amp; License
 
-Synthesizes foundational work by Frank Thomas &amp; Ollie Johnston (*The Illusion of Life*), Jon Yablonski (*Laws of UX*), Emil Kowalski (*Animations on the Web*), Raphael Salaja (`userinterface.wiki`), Paco Coursey (`next-themes`), and Ben Kamens (diagonal submenu triangle).
+Synthesizes foundational work by Frank Thomas &amp; Ollie Johnston (*The Illusion of Life*), Apple Human Interface &amp; WWDC (*Designing Fluid Interfaces*, *The Details of UI Typography*), Jon Yablonski (*Laws of UX*), Emil Kowalski (*Animations on the Web*), Raphael Salaja (`userinterface.wiki`), Paco Coursey (`next-themes`), and Ben Kamens (diagonal submenu triangle).
 
 Released under the [MIT License](./LICENSE).

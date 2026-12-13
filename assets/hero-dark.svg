@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" width="1280" height="400" fill="none">
+  <defs>
+    <pattern id="grid-dark" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M 64 0 L 0 0 0 64" fill="none" stroke="#EDEDEF" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="surface-sheen-dark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="spring-fill-dark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E03C1F" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#E03C1F" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Canvas -->
+  <rect x="1" y="1" width="1278" height="398" rx="20" fill="#0F1012" stroke="#282B33" stroke-width="1.5"/>
+  <rect x="2" y="2" width="1276" height="396" rx="19" fill="url(#grid-dark)"/>
+  <!-- Subtle Top Catch-Light -->
+  <line x1="24" y1="2" x2="1256" y2="2" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1"/>
+
+  <!-- Architectural Corner Registration Marks -->
+  <g stroke="#7E838F" stroke-opacity="0.45" stroke-width="1">
+    <path d="M 24 34 L 24 24 L 34 24"/>
+    <path d="M 1246 24 L 1256 24 L 1256 34"/>
+    <path d="M 24 366 L 24 376 L 34 376"/>
+    <path d="M 1246 376 L 1256 376 L 1256 366"/>
+  </g>
+
+  <!-- Left Editorial Identity Block -->
+  <g transform="translate(64, 72)">
+    <!-- Feelcraft Swiss Mark (68x68) -->
+    <g>
+      <rect x="0" y="0" width="68" height="68" rx="16" fill="#16181C" stroke="#2E323C" stroke-width="1.5"/>
+      <rect x="6" y="6" width="56" height="56" rx="10" stroke="#EDEDEF" stroke-opacity="0.08" stroke-width="1"/>
+      <line x1="18" y1="50" x2="40" y2="50" stroke="#E03C1F" stroke-width="1.5" stroke-dasharray="3 2"/>
+      <line x1="50" y1="18" x2="28" y2="18" stroke="#E03C1F" stroke-width="1.5" stroke-dasharray="3 2"/>
+      <path d="M 18 50 C 40 50, 28 18, 50 18" stroke="#EDEDEF" stroke-width="3.2" stroke-linecap="round"/>
+      <circle cx="18" cy="50" r="6" stroke="#E03C1F" stroke-width="1.2" stroke-dasharray="2.5 2"/>
+      <circle cx="18" cy="50" r="2.6" fill="#EDEDEF"/>
+      <circle cx="50" cy="18" r="3.6" fill="#E03C1F"/>
+    </g>
+
+    <!-- Wordmark + Version Pill -->
+    <text x="88" y="48" fill="#EDEDEF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="52" font-weight="700" letter-spacing="-0.03em">Feelcraft</text>
+    <g transform="translate(324, 18)">
+      <rect x="0" y="0" width="76" height="28" rx="14" fill="#1F2228" stroke="#343844" stroke-width="1"/>
+      <circle cx="15" cy="14" r="3.5" fill="#E03C1F"/>
+      <text x="25" y="18.5" fill="#EDEDEF" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="600">v2.0.0</text>
+    </g>
+
+    <!-- Subtitle -->
+    <text x="0" y="122" fill="#A2A6B0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="21" font-weight="400">Design-engineering intelligence for AI agents &#8212;</text>
+    <text x="0" y="152" fill="#EDEDEF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="21" font-weight="500">fluid physics, optical craft, WCAG 2.2 AA.</text>
+
+    <!-- Bottom Spec Strip -->
+    <line x1="0" y1="202" x2="620" y2="202" stroke="#EDEDEF" stroke-opacity="0.09" stroke-width="1"/>
+    <g transform="translate(0, 232)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" letter-spacing="0.06em">
+      <text x="0" y="0" fill="#7E838F">MODE</text>
+      <text x="0" y="20" fill="#EDEDEF" font-weight="600">OPERATE &amp; SHOWCASE</text>
+
+      <text x="196" y="0" fill="#7E838F">MOTION CEILING</text>
+      <text x="196" y="20" fill="#E03C1F" font-weight="600">&lt; 300ms · 60fps</text>
+
+      <text x="364" y="0" fill="#7E838F">CONTRAST</text>
+      <text x="364" y="20" fill="#EDEDEF" font-weight="600">WCAG 2.2 AA</text>
+
+      <text x="504" y="0" fill="#7E838F">FAST PATH</text>
+      <text x="504" y="20" fill="#EDEDEF" font-weight="600">3-TIER SCOPE</text>
+    </g>
+  </g>
+
+  <!-- Right Column: Precision Technical Panels -->
+  <!-- Panel 1: Critically Damped Spring Plot -->
+  <g transform="translate(760, 44)">
+    <rect x="0" y="0" width="456" height="176" rx="14" fill="#16181C" stroke="#282B33" stroke-width="1"/>
+    <rect x="1" y="1" width="454" height="44" rx="13" fill="url(#surface-sheen-dark)"/>
+
+    <!-- Header -->
+    <text x="20" y="28" fill="#A2A6B0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="0.08em">FLUID SPRING RESPONSE</text>
+    <text x="436" y="28" text-anchor="end" fill="#E03C1F" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600">&#950; = 1.0 &#183; t &lt; 300ms</text>
+    <line x1="20" y1="42" x2="436" y2="42" stroke="#EDEDEF" stroke-opacity="0.07" stroke-width="1"/>
+
+    <!-- Coordinate Grid -->
+    <g stroke="#EDEDEF" stroke-opacity="0.06" stroke-width="1">
+      <line x1="24" y1="68" x2="432" y2="68" stroke-dasharray="3 4"/>
+      <line x1="24" y1="106" x2="432" y2="106"/>
+      <line x1="24" y1="144" x2="432" y2="144"/>
+      <line x1="156" y1="54" x2="156" y2="152"/>
+      <line x1="316" y1="54" x2="316" y2="152" stroke="#E03C1F" stroke-opacity="0.45" stroke-dasharray="4 3"/>
+    </g>
+
+    <!-- Target Reference Line -->
+    <text x="24" y="62" fill="#7E838F" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10">1.0 target</text>
+    <text x="322" y="156" fill="#E03C1F" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10">300ms</text>
+
+    <!-- Underdamped Reference Curve (zeta=0.8) -->
+    <path d="M 24 144 C 76 144, 114 54, 168 58 C 210 61, 244 72, 296 68 L 432 68" stroke="#7E838F" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+    <!-- Critically Damped Fill + Primary Curve (zeta=1.0) -->
+    <path d="M 24 144 C 86 144, 120 68, 260 68 L 432 68 L 432 144 Z" fill="url(#spring-fill-dark)"/>
+    <path d="M 24 144 C 86 144, 120 68, 260 68 L 432 68" stroke="#E03C1F" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Start & Settle Anchors -->
+    <circle cx="24" cy="144" r="4" fill="#EDEDEF"/>
+    <circle cx="316" cy="68" r="4.5" fill="#E03C1F"/>
+    <circle cx="316" cy="68" r="9" stroke="#E03C1F" stroke-opacity="0.35" stroke-width="1.2"/>
+  </g>
+
+  <!-- Panel 2: Concentric Radius Callout -->
+  <g transform="translate(760, 236)">
+    <rect x="0" y="0" width="456" height="120" rx="14" fill="#16181C" stroke="#282B33" stroke-width="1"/>
+
+    <!-- Left Concentric Geometry Diagram -->
+    <g transform="translate(20, 16)">
+      <rect x="0" y="0" width="128" height="88" rx="20" fill="#1F2228" stroke="#7E838F" stroke-opacity="0.55" stroke-width="1.2"/>
+      <rect x="10" y="10" width="108" height="68" rx="10" fill="#16181C" stroke="#E03C1F" stroke-width="1.5"/>
+      <!-- Center Arc Guide -->
+      <circle cx="20" cy="20" r="2" fill="#E03C1F"/>
+      <line x1="20" y1="20" x2="6" y2="6" stroke="#E03C1F" stroke-opacity="0.7" stroke-width="1" stroke-dasharray="2 2"/>
+      <text x="64" y="48" text-anchor="middle" fill="#EDEDEF" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600">R_in = 10</text>
+    </g>
+
+    <!-- Right Formula & Spec -->
+    <g transform="translate(172, 26)">
+      <text x="0" y="10" fill="#A2A6B0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="0.08em">CONCENTRIC CORNERS</text>
+      <text x="0" y="40" fill="#EDEDEF" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="17" font-weight="600">R_out = R_in + pad</text>
+      <text x="0" y="64" fill="#7E838F" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13">Optical alignment &#183; 4px rhythm grid</text>
+      <text x="0" y="82" fill="#7E838F" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13">Same-hue luminance depth &#183; 0px drift</text>
+    </g>
+  </g>
+</svg>

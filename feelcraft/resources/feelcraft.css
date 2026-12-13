@@ -59,8 +59,15 @@
 
   /* 5. Concentric Border Radius System (R_outer = R_inner + padding) */
   --fc-radius-outer:     20px;
+  --fc-radius-card:      14px;
+  --fc-radius-control:   10px;
   --fc-padding-card:     8px;
   --fc-radius-inner:     max(4px, calc(var(--fc-radius-outer) - var(--fc-padding-card)));
+
+  /* 5b. Translucent Glass Material Tokens (v2.0) */
+  --fc-glass-bg:         rgba(255, 255, 255, 0.65);
+  --fc-glass-border:     rgba(20, 21, 24, 0.10);
+  --fc-glass-highlight:  inset 0 1px 0 rgba(255, 255, 255, 0.65);
 }
 
 /* Dark Mode — Graphite Luminance Ramp (Depth from Surface Steps, Not Shadows) */
@@ -78,6 +85,9 @@
   --fc-status-success:   #4CC38A;
   --fc-status-warning:   #F59E0B;
   --fc-status-danger:    #E5484D;
+  --fc-glass-bg:         rgba(22, 24, 28, 0.68);
+  --fc-glass-border:     rgba(237, 237, 239, 0.12);
+  --fc-glass-highlight:  inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 
 /* Warm Stone Ramp Variant */
@@ -89,6 +99,8 @@
   --fc-ink-secondary:    #595147;
   --fc-ink-muted:        #756C60;
   --fc-border-hairline:  rgba(28, 25, 21, 0.08);
+  --fc-glass-bg:         rgba(252, 251, 248, 0.68);
+  --fc-glass-border:     rgba(28, 25, 21, 0.10);
 }
 .dark[data-ramp="warm"],
 [data-theme="dark"][data-ramp="warm"] {
@@ -99,6 +111,8 @@
   --fc-ink-secondary:    #ABA397;
   --fc-ink-muted:        #877F73;
   --fc-border-hairline:  rgba(242, 237, 228, 0.08);
+  --fc-glass-bg:         rgba(25, 23, 21, 0.70);
+  --fc-glass-border:     rgba(242, 237, 228, 0.12);
 }
 
 /* Deep Ink Ramp Variant */
@@ -110,6 +124,8 @@
   --fc-ink-secondary:    #465063;
   --fc-ink-muted:        #667185;
   --fc-border-hairline:  rgba(14, 19, 31, 0.08);
+  --fc-glass-bg:         rgba(244, 246, 250, 0.68);
+  --fc-glass-border:     rgba(14, 19, 31, 0.10);
 }
 .dark[data-ramp="ink"],
 [data-theme="dark"][data-ramp="ink"] {
@@ -120,17 +136,53 @@
   --fc-ink-secondary:    #A0A8B8;
   --fc-ink-muted:        #788196;
   --fc-border-hairline:  rgba(238, 241, 247, 0.08);
+  --fc-glass-bg:         rgba(16, 20, 29, 0.70);
+  --fc-glass-border:     rgba(238, 241, 247, 0.12);
 }
 
-/* 6. Accessibility Safety Valve: Vestibular / Reduced Motion Override */
+/* 6. Three Independent Accessibility Media Queries
+ *    (prefers-reduced-motion, prefers-reduced-transparency, prefers-contrast)
+ */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 120ms !important;
+    transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  .fc-reduced-fade {
+    transform: none !important;
+    transition: opacity 200ms ease !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .fc-glass {
+    background-color: var(--fc-bg-surface) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root,
+  .dark,
+  [data-theme="dark"],
+  [data-ramp="warm"],
+  .dark[data-ramp="warm"],
+  [data-theme="dark"][data-ramp="warm"],
+  [data-ramp="ink"],
+  .dark[data-ramp="ink"],
+  [data-theme="dark"][data-ramp="ink"] {
+    --fc-border-hairline: color-mix(in srgb, var(--fc-ink-primary) 42%, transparent);
+    --fc-glass-border:    color-mix(in srgb, var(--fc-ink-primary) 50%, transparent);
+    --fc-ink-muted:       var(--fc-ink-secondary);
+  }
+  .fc-glass {
+    background-color: var(--fc-bg-surface);
+    border-color: var(--fc-glass-border);
   }
 }
 
@@ -162,6 +214,13 @@ output,
 h1, h2, h3, h4,
 .fc-balance {
   text-wrap: balance;
+}
+
+/* Scope restrained 500 heading weight to Operate mode so Showcase 700-800 headings work */
+.fc-operate h1,
+.fc-operate h2,
+.fc-operate h3,
+.fc-operate h4 {
   font-weight: 500;
 }
 
@@ -680,13 +739,17 @@ textarea,
 
 /* ============================================================================
  * 25. SMOOTH THEME SWITCHING MODES (Crossfade & Origin-Ripple View Transition)
- * Use `.theme-switching` (Section 6) for instant Operate tools; use
+ * Use `.theme-switching` (Section 15) for instant Operate tools; use
  * `.fc-theme-crossfade` (~320ms temporary helper) or View Transitions
  * (`::view-transition-new(root)`) for tactile Showcase / Studio surfaces.
+ *
+ * Showcase-only kinetic primitives (directional hover wipe, async submit pill,
+ * rubber-band scrubber, calibrated artboard stage, radial atan2 wheel) live in
+ * `resources/feelcraft-showcase.css`.
  * ========================================================================== */
 html.fc-theme-crossfade,
 html.fc-theme-crossfade body,
-html.fc-theme-crossfade .fc-surface-card,
+html.fc-theme-crossfade .fc-surface,
 html.fc-theme-crossfade .fc-option-card {
   transition:
     background-color 320ms var(--fc-ease-out),
@@ -719,249 +782,137 @@ html.fc-theme-crossfade .fc-option-card {
 }
 
 /* ============================================================================
- * 26. RAY-INTERSECTED DIRECTIONAL ENTRY HOVER WIPE
- * Driven by `--fc-dx`, `--fc-dy`, and `--fc-dop` from `useDirectionalHover`.
+ * 26. FEELCRAFT v2.0 VISUAL MATERIALS, TYPOGRAPHY & ERGONOMIC UTILITIES
  * ========================================================================== */
-.fc-dir-card {
-  position: relative;
-  overflow: hidden;
-  border-radius: var(--fc-radius-card);
-  border: 1px solid var(--fc-border);
-  background-color: var(--fc-bg-surface);
-  color: var(--fc-ink-primary);
+
+/* A. Translucent Glass Material + 1px Top Catch-Light
+ *    Automatically degrades to solid surface under prefers-reduced-transparency
+ *    and high-contrast borders under prefers-contrast: more (see Section 6).
+ */
+.fc-glass {
+  background-color: var(--fc-glass-bg);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--fc-glass-border);
+  box-shadow: var(--fc-glass-highlight);
 }
 
-.fc-dir-wipe {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background-color: color-mix(in srgb, var(--fc-accent) 12%, transparent);
-  border: 1.5px solid var(--fc-accent);
-  transform: translate3d(var(--fc-dx, 0%), var(--fc-dy, -100%), 0);
-  opacity: var(--fc-dop, 0);
-  transition:
-    transform 240ms var(--fc-ease-out),
-    opacity 180ms var(--fc-ease-out);
-  pointer-events: none;
+/* B. Scroll-Edge Mask Fade (Replaces hard 1px dividers at scroll boundaries) */
+.fc-scroll-fade {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 16px,
+    #000 calc(100% - 16px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 16px,
+    #000 calc(100% - 16px),
+    transparent 100%
+  );
+}
+.fc-scroll-fade-x {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 16px,
+    #000 calc(100% - 16px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 16px,
+    #000 calc(100% - 16px),
+    transparent 100%
+  );
 }
 
-/* ============================================================================
- * 27. KINETIC ASYNC SUBMIT LIFECYCLE PILL (Zero-CLS Locked Width)
- * ========================================================================== */
-.fc-submit-pill {
-  min-width: 164px;
-  min-height: 44px;
-  padding-inline: 18px;
-  border-radius: 9999px;
-  border: 1px solid var(--fc-border);
-  background-color: var(--fc-bg-surface);
+/* C. Negative-Bleed Active Nav Highlight
+ *    Extends active/hover pill outward so icons & labels stay locked on the
+ *    exact same vertical alignment axis as inactive rows.
+ */
+.fc-nav-item-bleed {
+  display: flex;
+  align-items: center;
+  gap: var(--fc-space-2);
+  margin-inline: calc(var(--fc-space-2) * -1);
+  padding: var(--fc-space-2);
+  border-radius: var(--fc-radius-control);
+  color: var(--fc-ink-secondary);
+  transition: background-color var(--fc-duration-micro) var(--fc-ease-out),
+              color var(--fc-duration-micro) var(--fc-ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .fc-nav-item-bleed:hover {
+    background-color: var(--fc-bg-raised);
+    color: var(--fc-ink-primary);
+  }
+}
+.fc-nav-item-bleed[aria-current="page"],
+.fc-nav-item-bleed[data-active="true"] {
+  background-color: var(--fc-bg-raised);
   color: var(--fc-ink-primary);
   font-weight: 500;
+}
+
+/* D. Multi-Stop Eased Scrim Gradient (Zero hard linear banding edge on photos) */
+.fc-scrim-eased {
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.04) 19%,
+    rgba(0, 0, 0, 0.14) 34%,
+    rgba(0, 0, 0, 0.30) 47%,
+    rgba(0, 0, 0, 0.56) 65%,
+    rgba(0, 0, 0, 0.82) 100%
+  );
+}
+
+/* E. Stable Mobile Full-Screen Viewport (100svh avoids 100dvh/100vh bar jump) */
+.fc-full-screen {
+  min-height: 100vh;
+  min-height: 100svh;
+  height: 100vh;
+  height: 100svh;
+}
+
+/* F. Typography Precision Helpers */
+.fc-code-slashed {
+  font-variant-numeric: slashed-zero;
+}
+
+.fc-quote-hang {
+  hanging-punctuation: first;
+}
+
+.fc-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  cursor: pointer;
-  transition:
-    background-color 180ms var(--fc-ease-out),
-    border-color 180ms var(--fc-ease-out),
-    transform 90ms var(--fc-ease-out);
+  gap: var(--fc-space-2);
+  white-space: nowrap;
 }
 
-.fc-submit-pill:active {
-  transform: scale(0.97);
+/* G. Anti-Flicker Hover Lift (Hover stationary parent, translate inner child) */
+.fc-hover-lift {
+  display: block;
+}
+.fc-hover-lift > .fc-hover-lift-inner {
+  transition: transform var(--fc-duration-fast) var(--fc-ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .fc-hover-lift:hover > .fc-hover-lift-inner {
+    transform: translateY(-2px);
+  }
 }
 
-.fc-submit-pill[data-state="loading"] {
-  border-color: var(--fc-accent);
-}
-
-.fc-submit-pill[data-state="done"] {
-  background-color: rgba(22, 163, 74, 0.16);
-  border-color: #16a34a;
-  color: #16a34a;
-}
-
-.fc-submit-spin {
-  width: 15px;
-  height: 15px;
-  border-radius: 50%;
-  border: 2px solid var(--fc-border);
-  border-top-color: var(--fc-accent);
-  animation: fc-spin-arc 650ms linear infinite;
-}
-
-@keyframes fc-spin-arc {
-  to { transform: rotate(360deg); }
-}
-
-/* ============================================================================
- * 28. INERTIAL RUBBER-BAND SCRUBBER SLIDER
- * Disable CSS transition during active drag (`is-dragging`) for 1:1 tracking.
- * ========================================================================== */
-.fc-rubber-track {
-  position: relative;
-  height: 32px;
-  border-radius: var(--fc-radius-button);
-  background-color: var(--fc-bg-surface);
-  border: 1px solid var(--fc-border);
-  cursor: ew-resize;
-  touch-action: none;
-  transform: translateX(var(--fc-rb-stretch, 0px));
-  transition: transform 260ms var(--fc-ease-out);
-}
-
-.fc-rubber-track.is-dragging {
-  transition: none;
-}
-
-.fc-rubber-fill {
-  position: absolute;
-  inset-block: 3px;
-  inset-inline-start: 3px;
-  border-radius: calc(var(--fc-radius-button) - 3px);
-  background-color: color-mix(in srgb, var(--fc-accent) 14%, transparent);
-  border-inline-end: 2px solid var(--fc-accent);
-  pointer-events: none;
-}
-
-/* ============================================================================
- * 29. CALIBRATED ARTBOARD STAGE (16px Dot Grid + Subtle Corner Crop Marks)
- * ========================================================================== */
-.fc-artboard-stage {
-  position: relative;
-  border-radius: var(--fc-radius-card);
-  border: 1px solid var(--fc-border);
-  background-color: var(--fc-bg-base);
-  background-image: radial-gradient(color-mix(in srgb, var(--fc-ink-muted) 28%, transparent) 1px, transparent 1px);
-  background-size: 16px 16px;
-}
-
-.fc-artboard-stage::before,
-.fc-artboard-stage::after {
-  content: "";
-  position: absolute;
-  width: 8px;
-  height: 8px;
-  pointer-events: none;
-}
-
-.fc-artboard-stage::before {
-  top: 8px;
-  inset-inline-start: 8px;
-  border-top: 1px solid var(--fc-border);
-  border-inline-start: 1px solid var(--fc-border);
-}
-
-.fc-artboard-stage::after {
-  bottom: 8px;
-  inset-inline-end: 8px;
-  border-bottom: 1px solid var(--fc-border);
-  border-inline-end: 1px solid var(--fc-border);
-}
-
-/* ============================================================================
- * 30. RADIAL atan2 GRAPHIC-TOOL WHEEL (6-Wedge Annular Marking Menu)
- * Fixed 256x256 palette centered on clamped pointer coordinates with a 42px
- * cancel hub, equipped dot indicator, and 180ms origin scale-in.
- * ========================================================================== */
-.fc-radial-wheel {
-  position: fixed;
-  z-index: 105;
-  width: 256px;
-  height: 256px;
-  margin-left: -128px;
-  margin-top: -128px;
-  pointer-events: none;
-  opacity: 0;
-  transform: scale(0.92);
-  transition:
-    opacity var(--fc-t-fast) var(--fc-ease-out),
-    transform var(--fc-t-base) var(--fc-ease-out);
-}
-
-.fc-radial-wheel.is-open {
-  opacity: 1;
-  pointer-events: auto;
-  transform: scale(1);
-}
-
-.fc-radial-ring {
-  position: absolute;
-  inset: 6px;
-  border-radius: 50%;
-  background-color: color-mix(in srgb, var(--fc-bg-surface) 94%, transparent);
-  backdrop-filter: blur(16px);
-  border: 1px solid var(--fc-border);
-}
-
-.fc-radial-wedge-group {
-  transform-origin: 128px 128px;
-  opacity: 0;
-  transition:
-    opacity 110ms var(--fc-ease-out),
-    transform 130ms var(--fc-ease-out);
-}
-
-.fc-radial-wheel.has-selection .fc-radial-wedge-group {
-  opacity: 1;
-}
-
-.fc-radial-hub {
-  position: absolute;
-  inset: 86px;
-  border-radius: 50%;
-  background-color: var(--fc-bg-raised);
-  border: 1px solid var(--fc-border);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  font-variant-numeric: tabular-nums;
-  cursor: pointer;
-}
-
-.fc-radial-node {
-  position: absolute;
-  width: 52px;
-  height: 52px;
-  margin-left: -26px;
-  margin-top: -26px;
-  border-radius: 50%;
-  border: 1px solid var(--fc-border);
-  background-color: var(--fc-bg-surface);
-  color: var(--fc-ink-secondary);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  cursor: pointer;
-  transition:
-    background-color 100ms var(--fc-ease-out),
-    border-color 100ms var(--fc-ease-out),
-    color 100ms var(--fc-ease-out),
-    transform 120ms var(--fc-ease-out);
-}
-
-.fc-radial-node.is-equipped::after {
-  content: "";
-  position: absolute;
-  bottom: 3px;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background-color: var(--fc-accent);
-}
-
-.fc-radial-node.is-selected {
-  background-color: var(--fc-accent);
-  border-color: var(--fc-accent);
-  color: #ffffff;
-  transform: scale(1.12);
-}
-
-.fc-radial-node.is-selected.is-equipped::after {
-  background-color: #ffffff;
+/* H. Instant Arrow-Key List/Palette Navigation (No sluggish lag on key repeat) */
+.fc-kbd-nav,
+.fc-kbd-nav [role="option"],
+.fc-kbd-nav [data-selected="true"] {
+  transition: none !important;
 }

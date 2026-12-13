@@ -81,6 +81,8 @@ Choose the context surface that fits the object right-clicked (all origin-aware,
 | **Creative Tools / Canvas Modes** | **Radial `atan2` Wheel** | Center 6 annular wedges on pointer coordinates with a `26px` center cancel deadzone, hold-release + key fallback, and live polar ray tracking. |
 
 ### Radial Graphic-Tool Wheel (`6-Wedge atan2 Marking Menu`)
+*CSS: [resources/feelcraft-showcase.css](../resources/feelcraft-showcase.css) · Solvers: [examples/feelcraft-showcase.tsx](../examples/feelcraft-showcase.tsx) (`clampRadialCenter`, `resolveRadialWheelHit`, `shouldCommitRadialRelease`)*
+
 For canvas, vector, or mode-heavy creative tools, a radial marking menu beats nested dropdowns for muscle memory when engineered with these 4 guards:
 1. **Viewport Clamp + Inner Cancel Deadzone:** Clamp wheel center `pad = 134px` inside viewport edges (`256×256px` surface). Ignore pointer angles while `hypot(dx, dy) < 26px` (or clicking the `r=42px` center hub) so jitter or stationary clicks cancel cleanly (`Esc` / outside click also dismisses).
 2. **Annular Wedge + Polar Ray Readout:** Compute `deg = (Math.atan2(dy, dx) * 180 / Math.PI + 360 + 90) % 360` (`0°` = top) and `idx = Math.round(deg / 60) % 6`. Rotate a single SVG annular wedge by `idx * 60deg`, draw a clamped polar ray (`48px..104px`) to the cursor direction, show tabular `deg° · Key` in the hub, and separate `.is-equipped` (persistent `4px` dot) from `.is-selected` (active wedge).
@@ -108,6 +110,7 @@ Use **only on Showcase/Hero surfaces** (never behind dense tables or text editor
 ---
 
 ## E. High-Craft Precision Additions (Zero-CLS & Direct Manipulation)
+*CSS: [resources/feelcraft-showcase.css](../resources/feelcraft-showcase.css) · Solvers: [examples/feelcraft-showcase.tsx](../examples/feelcraft-showcase.tsx) (`detectBoxEntryEdge`, `bindDirectionalHover`, `computeRubberScrub`)*
 
 1. **Ray-Intersected Directional Hover Wipe (Not Naive Quadrant Math):**
    - Track the trailing pointer position globally (`prevPointer`, `currPointer`). On `pointerenter`, intersect the incoming segment `(p0 -> p1)` against the card's 4 bounding edges (`Top`, `Right`, `Bottom`, `Left` with `±2px` corner tolerance), falling back to aspect-normalized quadrant coordinates only on focus or fast synthetic entry.
@@ -120,3 +123,13 @@ Use **only on Showcase/Hero surfaces** (never behind dense tables or text editor
 4. **Calibrated Artboard Stage & Scroll-Velocity Coupling:**
    - Frame specimen/canvas stages with a quiet `16px` hairline dot grid and subtle `8×8px` outer corner crop marks (`pointer-events: none`) rather than noisy colored cards.
    - On `Showcase` canvas atmospheres, fold damped scroll-wheel impulse into the tick (`tick += 0.032 + scrollVel * 0.004`, `scrollVel *= 0.88`) so scrolling feels physically coupled—frozen completely under `prefers-reduced-motion: reduce`.
+5. **Arc Travel with Mid-Air Lift (`scale: [1, 1.3, 1]` + Shadow Growth):**
+   - For Showcase traveling elements (add-to-cart thumbnails, floating pills collapsing into a dock, items flying into a folder), move along a parabolic **arc** rather than a straight line by decoupling X and Y easing (`X: cubic-bezier(0.22, 1, 0.36, 1)`, `Y: cubic-bezier(0.55, 0, 0.1, 1)`).
+   - At the arc's apex, scale the traveling element gently (`scale: [1, 1.3, 1]`) and expand its drop shadow so it reads as physically lifting off the surface before landing. Replace with a short opacity fade under `prefers-reduced-motion: reduce`.
+6. **Shared-Element Container Transform ("Grows to Screen"):**
+   - Expand a tapped card, media tile, or action pill smoothly into its detail screen using the View Transitions API (`view-transition-name`) or a shared spring `layoutId` (`240–280ms`, critically damped `bounce: 0`).
+   - Preserves spatial continuity without a jarring hard cut; fall back to a `200ms` opacity crossfade under `prefers-reduced-motion: reduce`.
+
+---
+
+*Related references: [01-cognitive-and-ux-foundations.md](01-cognitive-and-ux-foundations.md) · [02-fluid-physics-and-gestures.md](02-fluid-physics-and-gestures.md) · [03-visual-hierarchy-and-materials.md](03-visual-hierarchy-and-materials.md) · [04-components-and-microinteractions.md](04-components-and-microinteractions.md) · [05-accessibility-and-surfaces.md](05-accessibility-and-surfaces.md)*

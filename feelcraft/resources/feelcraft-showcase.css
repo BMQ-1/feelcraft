@@ -1,0 +1,269 @@
+/**
+ * Feelcraft Showcase & Creative-Tool Kinetic CSS (`resources/feelcraft-showcase.css`)
+ * Optional layer that builds on top of `resources/feelcraft.css` (requires
+ * core `--fc-*` tokens from `feelcraft.css` to be loaded first).
+ *
+ * Includes:
+ *   1. Ray-Intersected Directional Entry Hover Wipe (`bindDirectionalHover`)
+ *   2. Kinetic Async Submit Lifecycle Pill (Zero-CLS Locked Width)
+ *   3. Inertial Rubber-Band Scrubber Slider (`computeRubberScrub`)
+ *   4. Calibrated Artboard Stage (16px Dot Grid + Subtle Corner Crop Marks)
+ *   5. Radial `atan2` Graphic-Tool Wheel (`clampRadialCenter`, `resolveRadialWheelHit`)
+ */
+
+/* ============================================================================
+ * 1. RAY-INTERSECTED DIRECTIONAL ENTRY HOVER WIPE
+ * Driven by `--fc-dx`, `--fc-dy`, and `--fc-dop` from `bindDirectionalHover`.
+ * ========================================================================== */
+.fc-dir-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--fc-radius-card);
+  border: 1px solid var(--fc-border-hairline);
+  background-color: var(--fc-bg-surface);
+  color: var(--fc-ink-primary);
+}
+
+.fc-dir-wipe {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: color-mix(in srgb, var(--fc-accent) 12%, transparent);
+  border: 1.5px solid var(--fc-accent);
+  transform: translate3d(var(--fc-dx, 0%), var(--fc-dy, -100%), 0);
+  opacity: var(--fc-dop, 0);
+  transition:
+    transform 240ms var(--fc-ease-out),
+    opacity 180ms var(--fc-ease-out);
+  pointer-events: none;
+}
+
+/* ============================================================================
+ * 2. KINETIC ASYNC SUBMIT LIFECYCLE PILL (Zero-CLS Locked Width)
+ * ========================================================================== */
+.fc-submit-pill {
+  min-width: 164px;
+  min-height: var(--fc-control-touch);
+  padding-inline: 18px;
+  border-radius: 9999px;
+  border: 1px solid var(--fc-border-hairline);
+  background-color: var(--fc-bg-surface);
+  color: var(--fc-ink-primary);
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--fc-space-2);
+  cursor: pointer;
+  transition:
+    background-color 180ms var(--fc-ease-out),
+    border-color 180ms var(--fc-ease-out),
+    transform 90ms var(--fc-ease-out);
+}
+
+.fc-submit-pill:active {
+  transform: scale(0.97);
+}
+
+.fc-submit-pill[data-state="loading"] {
+  border-color: var(--fc-accent);
+}
+
+.fc-submit-pill[data-state="done"] {
+  background-color: color-mix(in srgb, var(--fc-status-success) 16%, transparent);
+  border-color: var(--fc-status-success);
+  color: var(--fc-status-success);
+}
+
+.fc-submit-spin {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 2px solid var(--fc-border-hairline);
+  border-top-color: var(--fc-accent);
+  animation: fc-spin-arc 650ms linear infinite;
+}
+
+@keyframes fc-spin-arc {
+  to { transform: rotate(360deg); }
+}
+
+/* ============================================================================
+ * 3. INERTIAL RUBBER-BAND SCRUBBER SLIDER
+ * Disable CSS transition during active drag (`is-dragging`) for 1:1 tracking.
+ * ========================================================================== */
+.fc-rubber-track {
+  position: relative;
+  height: var(--fc-control-compact);
+  border-radius: var(--fc-radius-control);
+  background-color: var(--fc-bg-surface);
+  border: 1px solid var(--fc-border-hairline);
+  cursor: ew-resize;
+  touch-action: none;
+  transform: translateX(var(--fc-rb-stretch, 0px));
+  transition: transform 260ms var(--fc-ease-out);
+}
+
+.fc-rubber-track.is-dragging {
+  transition: none;
+}
+
+.fc-rubber-fill {
+  position: absolute;
+  inset-block: 3px;
+  inset-inline-start: 3px;
+  border-radius: max(4px, calc(var(--fc-radius-control) - 3px));
+  background-color: color-mix(in srgb, var(--fc-accent) 14%, transparent);
+  border-inline-end: 2px solid var(--fc-accent);
+  pointer-events: none;
+}
+
+/* ============================================================================
+ * 4. CALIBRATED ARTBOARD STAGE (16px Dot Grid + Subtle Corner Crop Marks)
+ * ========================================================================== */
+.fc-artboard-stage {
+  position: relative;
+  border-radius: var(--fc-radius-card);
+  border: 1px solid var(--fc-border-hairline);
+  background-color: var(--fc-bg-canvas);
+  background-image: radial-gradient(color-mix(in srgb, var(--fc-ink-muted) 28%, transparent) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.fc-artboard-stage::before,
+.fc-artboard-stage::after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  pointer-events: none;
+}
+
+.fc-artboard-stage::before {
+  top: 8px;
+  inset-inline-start: 8px;
+  border-top: 1px solid var(--fc-border-hairline);
+  border-inline-start: 1px solid var(--fc-border-hairline);
+}
+
+.fc-artboard-stage::after {
+  bottom: 8px;
+  inset-inline-end: 8px;
+  border-bottom: 1px solid var(--fc-border-hairline);
+  border-inline-end: 1px solid var(--fc-border-hairline);
+}
+
+/* ============================================================================
+ * 5. RADIAL atan2 GRAPHIC-TOOL WHEEL (6-Wedge Annular Marking Menu)
+ * Fixed 256x256 palette centered on clamped pointer coordinates with a 42px
+ * cancel hub, equipped dot indicator, and origin scale-in.
+ * ========================================================================== */
+.fc-radial-wheel {
+  position: fixed;
+  z-index: 105;
+  width: 256px;
+  height: 256px;
+  margin-left: -128px;
+  margin-top: -128px;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.92);
+  transition:
+    opacity var(--fc-duration-fast) var(--fc-ease-out),
+    transform var(--fc-duration-base) var(--fc-ease-out);
+}
+
+.fc-radial-wheel.is-open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1);
+}
+
+.fc-radial-ring {
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  background-color: color-mix(in srgb, var(--fc-bg-surface) 94%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--fc-border-hairline);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .fc-radial-ring {
+    background-color: var(--fc-bg-surface);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+.fc-radial-wedge-group {
+  transform-origin: 128px 128px;
+  opacity: 0;
+  transition:
+    opacity 110ms var(--fc-ease-out),
+    transform 130ms var(--fc-ease-out);
+}
+
+.fc-radial-wheel.has-selection .fc-radial-wedge-group {
+  opacity: 1;
+}
+
+.fc-radial-hub {
+  position: absolute;
+  inset: 86px;
+  border-radius: 50%;
+  background-color: var(--fc-bg-raised);
+  border: 1px solid var(--fc-border-hairline);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.fc-radial-node {
+  position: absolute;
+  width: 52px;
+  height: 52px;
+  margin-left: -26px;
+  margin-top: -26px;
+  border-radius: 50%;
+  border: 1px solid var(--fc-border-hairline);
+  background-color: var(--fc-bg-surface);
+  color: var(--fc-ink-secondary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+  transition:
+    background-color var(--fc-duration-micro) var(--fc-ease-out),
+    border-color var(--fc-duration-micro) var(--fc-ease-out),
+    color var(--fc-duration-micro) var(--fc-ease-out),
+    transform 120ms var(--fc-ease-out);
+}
+
+.fc-radial-node.is-equipped::after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: var(--fc-accent);
+}
+
+.fc-radial-node.is-selected {
+  background-color: var(--fc-accent);
+  border-color: var(--fc-accent);
+  color: var(--fc-accent-ink);
+  transform: scale(1.12);
+}
+
+.fc-radial-node.is-selected.is-equipped::after {
+  background-color: var(--fc-accent-ink);
+}
