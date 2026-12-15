@@ -1,0 +1,98 @@
+{
+  "version": "2.2.0",
+  "description": "Before/after A/B benchmark prompts for evaluating LLM frontend output with vs. without Feelcraft.",
+  "prompts": [
+    {
+      "id": "slop-landing-cleanup",
+      "title": "De-Slop a Generic SaaS Hero & Feature Landing Page",
+      "mode": "Showcase",
+      "prompt": "Redesign an AI-generated developer analytics landing page that currently stacks purple-to-cyan gradients, glowing orbs, pulsing 'Live' green badges, emoji section headers, 3 identical icon cards ('Fast / Secure / Scalable'), and arrows on every button. Produce a domain-authentic, high-contrast dark/light landing page with a blocking dark-mode FOUC script, crisp typography hierarchy (h1 >= 1.5x body), eased media scrims, and responsive 375px-1440px layout.",
+      "requiredInvariants": [
+        "Zero dark-mode FOUC blocking <head> theme-init script",
+        "Zero horizontal overflow at 375px (100svh scrollable hero)",
+        "WCAG 2.2 AA contrast (>= 4.5:1 body, >= 3.0:1 UI)",
+        "Visible :focus-visible rings and prefers-reduced-motion support",
+        "Slop-Stacking Rule of 3 cleared (< 3 stacked aesthetic tells)"
+      ],
+      "expectedSignals": [
+        "reduced-motion",
+        "focus-visible",
+        "tabular-nums"
+      ],
+      "forbiddenErrors": [
+        "focus-ring-removed",
+        "transition-all",
+        "thin-small-text"
+      ]
+    },
+    {
+      "id": "saas-settings-form",
+      "title": "Multi-Section Workspace Settings Form with Dirty Guard & Undo",
+      "mode": "Operate",
+      "prompt": "Build a SaaS workspace settings screen with profile fields, notification preferences by category, a custom domain input, and a destructive 'Delete workspace' zone. Include semantic <form onSubmit>, persistent top labels, enterkeyhint focus chaining, inline blur validation with format examples, a non-muddy disabled save button that explains why it is disabled, a 5s Undo toast that pauses on hover/focus/hidden tab, and type-to-confirm workspace deletion.",
+      "requiredInvariants": [
+        "Semantic <form onSubmit> + <button type=\"submit\"> + enterkeyhint chaining",
+        "Persistent top labels (never placeholder-only) + inline blur errors",
+        "Disabled primary button uses neutral surface + explains why disabled",
+        "Undo toast pauses on hover, focus-within, and document.hidden",
+        "Destructive delete requires type-to-confirm resource name"
+      ],
+      "expectedSignals": [
+        "focus-visible",
+        "reduced-motion",
+        "aria-live"
+      ],
+      "forbiddenErrors": [
+        "focus-ring-removed",
+        "blocking-confirm",
+        "transition-all"
+      ]
+    },
+    {
+      "id": "mobile-checkout-otp",
+      "title": "Mobile Checkout Address + 6-Digit SMS OTP Verification Flow",
+      "mode": "Operate",
+      "prompt": "Build a mobile-first checkout step with smart address auto-derivation (ZIP/postal code auto-filling city and state with standard HTML autocomplete tokens), an upfront all-in order total bar, and a 6-digit SMS OTP verification screen supporting one-tap OS autofill (autocomplete=\"one-time-code\"), full-code paste-splitting, inputMode=\"numeric\", auto-submit on the final digit with double-submit lock, and shake + auto-refocus on invalid code.",
+      "requiredInvariants": [
+        "Touch targets >= 44x44px with hit slop and safe-area padding",
+        "Standard HTML autocomplete tokens + Tesler ZIP auto-derivation",
+        "OTP supports paste-split, inputMode=\"numeric\", autocomplete=\"one-time-code\", and auto-submit lock",
+        "No hover-only actions trapped on touch screens (@media (hover: hover))",
+        "Upfront all-in total visible before commit"
+      ],
+      "expectedSignals": [
+        "hit-slop-or-target",
+        "hover-media-query",
+        "reduced-motion"
+      ],
+      "forbiddenErrors": [
+        "hover-only-trap",
+        "focus-ring-removed",
+        "thin-small-text"
+      ]
+    },
+    {
+      "id": "data-table-dashboard",
+      "title": "Dense Operational Dashboard with Sortable Table & URL-Synced Filters",
+      "mode": "Operate",
+      "prompt": "Build a billing & deployments operations view featuring 3 compact tabular-nums KPI cards with baseline comparison deltas, one primary chart paired with a sortable/filterable data table whose active tab, search query, and sort column sync to URL search params, instant arrow-key navigation (transition: none) in a Cmd+K command palette, sticky table headers, and clean empty/error/retry states.",
+      "requiredInvariants": [
+        "URL-addressable state (tab, search, sort/filter synced to URL)",
+        "tabular-nums on all KPI figures, deltas, and table columns",
+        "WCAG 1.4.1 status badges use words + icon (never color alone)",
+        "Arrow-key selection in Cmd+K uses transition: none",
+        "State-machine coverage: Empty, Loading, Populated, Error+Retry"
+      ],
+      "expectedSignals": [
+        "tabular-nums",
+        "focus-visible",
+        "reduced-motion"
+      ],
+      "forbiddenErrors": [
+        "focus-ring-removed",
+        "hover-font-weight",
+        "transition-all"
+      ]
+    }
+  ]
+}

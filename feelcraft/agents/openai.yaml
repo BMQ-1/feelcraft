@@ -1,6 +1,6 @@
 interface:
   display_name: "Feelcraft"
-  short_description: "UI/UX design-engineering skill (v2.1.0): functional invariants, fluid physics, Strip-Anchor-Vary, production patterns & WCAG 2.2"
+  short_description: "UI/UX design-engineering skill (v2.2.0): functional invariants, fluid physics, Strip-Anchor-Vary, stack recipes, live-URL auditor & WCAG 2.2"
   icon_small: "./assets/icon.svg"
   icon_large: "./assets/icon.svg"
   default_prompt: "Use $feelcraft on this project to build, refine, or audit functional UI invariants, fluid motion physics, visual hierarchy, production components, and WCAG 2.2 accessibility."

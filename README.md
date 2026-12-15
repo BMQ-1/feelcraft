@@ -14,7 +14,7 @@
 </p>
 
 <p>
-  <code>v2.1.0</code> &nbsp;&middot;&nbsp;
+  <code>v2.2.0</code> &nbsp;&middot;&nbsp;
   <code>MIT</code> &nbsp;&middot;&nbsp;
   <code>WCAG 2.2 AA</code> &nbsp;&middot;&nbsp;
   <code>Zero Dependencies</code> &nbsp;&middot;&nbsp;
@@ -35,7 +35,7 @@
   <img src="./assets/divider-kinematic.svg" width="100%" alt="" />
 </p>
 
-## Why Feelcraft v2.1
+## Why Feelcraft v2.2
 
 Most UI prompts either dump vague aesthetic advice or force one rigid house style onto every product. Feelcraft separates **non-negotiable functional invariants** from **proposed visual pattern menus** — and pairs **Strip → Anchor → Vary** with a **Slop-vs-Brand Gate (Rule of 3)** so it never fights a real brand or falls into one repetitive AI template.
 
@@ -161,12 +161,14 @@ Core `Operate` tokens and primitives stay lean and cleanly separated from option
 
 | File | Layer | Contents |
 | :--- | :--- | :--- |
-| [feelcraft/SKILL.md](./feelcraft/SKILL.md) | Entry | 3-Tier Fast Path, Strip → Anchor → Vary, State-Machine First, 6-Pass workflow, 13 LLM API-Trap Guardrails &amp; 24-row Quick Reference |
-| [feelcraft/resources/feelcraft.css](./feelcraft/resources/feelcraft.css) | Core CSS | 43 `--fc-*` tokens, same-hue ramps, `.fc-glass`, `.fc-scroll-fade`, 3-query a11y, bleed nav, eased scrims, `100svh`, tactile inputs &amp; theme switches |
+| [feelcraft/SKILL.md](./feelcraft/SKILL.md) | Entry | Lean (`<= 16 KB`) progressive-disclosure workflow: 3-Tier Fast Path, Strip → Anchor → Vary, State-Machine First, 13 API Traps &amp; Quick Reference |
+| [feelcraft/adapters/STACK-RECIPES.md](./feelcraft/adapters/STACK-RECIPES.md) | Recipes | Copy-paste integration for Next.js + Tailwind v4, shadcn/Radix/Base UI, Sonner + `UndoMutationQueue`, React Native/Expo, Vue/Svelte |
+| [feelcraft/resources/feelcraft.css](./feelcraft/resources/feelcraft.css) | Core CSS | 44 `--fc-*` tokens, same-hue ramps, `.fc-glass`, `.fc-scroll-fade`, `.fc-anchor-target`, `.fc-snap-x`, 3-query a11y, bleed nav, eased scrims &amp; theme switches |
 | [feelcraft/resources/feelcraft-showcase.css](./feelcraft/resources/feelcraft-showcase.css) | Showcase CSS | Optional layer: directional hover wipe, async submit pill, rubber scrubber, artboard stage &amp; 6-wedge radial wheel |
-| [feelcraft/examples/feelcraft-primitives.tsx](./feelcraft/examples/feelcraft-primitives.tsx) | Core TSX | 22 exports: Safe Triangle, `OtpInput`, `UndoMutationQueue`, `projectMomentum`, `rubberBandApple`, `relativeSpringVelocity`, `createVelocityTracker`, `computeGrabOffset`, `useVelocityChrome`, `useHoldToConfirm` &amp; theme switchers |
+| [feelcraft/examples/feelcraft-primitives.tsx](./feelcraft/examples/feelcraft-primitives.tsx) | Core TSX | 22 exports: Safe Triangle, `OtpInput`, `UndoMutationQueue` (with hover/focus/hidden pause), `projectMomentum`, `rubberBandApple`, `relativeSpringVelocity`, `createVelocityTracker`, `computeGrabOffset`, `useVelocityChrome`, `useHoldToConfirm` &amp; theme switchers |
 | [feelcraft/examples/feelcraft-showcase.tsx](./feelcraft/examples/feelcraft-showcase.tsx) | Showcase TSX | 7 exports: ray-intersected directional hover (`detectBoxEntryEdge`, `bindDirectionalHover`), `computeRubberScrub` &amp; radial `atan2` wheel solvers |
 | [feelcraft/agents/openai.yaml](./feelcraft/agents/openai.yaml) | Manifest | OpenAI Codex UI metadata manifest |
+| [evals/README.md](./evals/README.md) | Evals | Reproducible before/after A/B LLM benchmark suite (`evals/prompts.json` + `evals/score-eval.mjs`) |
 
 <p align="center">
   <img src="./assets/divider-contour.svg" width="100%" alt="" />
@@ -187,9 +189,13 @@ node feelcraft/scripts/audit-feelcraft.mjs /path/to/your/project
 node feelcraft/scripts/audit-feelcraft.mjs /path/to/your/project --json
 ```
 
-### 2. Live Browser DOM Inspector (`audit-dom-runtime.js`)
+### 2. Live Browser DOM Inspector &amp; Automated URL Runner (`audit-dom-runtime.js` / `audit-live-url.mjs`)
 
-Inject [feelcraft/scripts/audit-dom-runtime.js](./feelcraft/scripts/audit-dom-runtime.js) via Playwright `page.evaluate()`, Chrome DevTools, or Puppeteer to verify rendered hit targets, modern-CSS alpha-composited WCAG 2.2 AA contrast (`rgb()`, `oklch()`, `color-mix()`), `h1`/`h2` near-match ratios, prose measure (`> 80ch`), horizontal mobile overflow, wrapped `<button>` labels, thin small text (`< 400` at `< 14px`), concentric radii, chunky scrollbars, motion durations, and 3-query accessibility media support.
+Inject [feelcraft/scripts/audit-dom-runtime.js](./feelcraft/scripts/audit-dom-runtime.js) via Playwright `page.evaluate()`, Chrome DevTools, or Puppeteer — or run the zero-hard-dependency Playwright CLI [feelcraft/scripts/audit-live-url.mjs](./feelcraft/scripts/audit-live-url.mjs) to test `375×812` &amp; `1440×900` × light/dark, dark-mode reload FOUC, modern-CSS WCAG 2.2 AA contrast (`rgb()`, `oklch()`, `color-mix()`), hit targets, horizontal overflow, wrapped `<button>` labels, thin small text, and 3-query a11y media support:
+
+```bash
+node feelcraft/scripts/audit-live-url.mjs http://localhost:3000 --out ./audit-shots
+```
 
 <p align="center">
   <img src="./assets/divider-kinematic.svg" width="100%" alt="" />
@@ -217,12 +223,13 @@ Inject [feelcraft/scripts/audit-dom-runtime.js](./feelcraft/scripts/audit-dom-ru
 </details>
 
 <details>
-<summary>What's new in Feelcraft v2.1.0</summary>
+<summary>What's new in Feelcraft v2.2.0</summary>
 
-- **Slop-vs-Brand Gate (Rule of 3) &amp; Strip → Anchor → Vary:** Explicit separation of **Functional Invariants** from **Proposed Pattern Menus**, 1-line Domain Thesis anchoring, **State-Machine First** (5 states before UI code), and 2nd-gen AI-slop stacking detection (fake pulsing live dots, vanity stats, stacked template clichés).
-- **Real-World Coding Invariants:** Blocking `<head>` dark-mode init (zero FOUC), semantic `<form onSubmit>` + `enterkeyhint` focus chaining, persistent top labels, `UndoMutationQueue` pause on hover/focus/`document.hidden`, sticky-header `scroll-margin-top`, `scroll-snap-type` carousels, URL-addressable state, and `1200×630` `og:image`.
-- **UX &amp; Attention Additions:** `Outer >= 2× Inner` proximity heuristic, Change Blindness distant-update cues, Honest Labor Illusion milestones (never fake delays), OTP pattern menu (`3+3` vs `6` uniform vs single chunked + optional final-digit auto-submit), recent searches, and native share fallback.
-- **v2.0.0 Foundation:** 3-Tier Fast Path, 6 zero-overlap blueprints (`01-`..`06-`), split `feelcraft-showcase.css`/`.tsx`, Apple spring/momentum/rubber-band helpers, 3-query a11y, Hard Errors vs. `0%`-penalty Advisory Hints static auditor, modern CSS Color 4 DOM auditor, and zero-clone installers.
+- **Lean `SKILL.md` (`<= 16 KB`):** Trimmed duplicated prose formulas out of `SKILL.md` in favor of crisp progressive-disclosure triggers (`Read references/0X-*.md when...`) so every AI model loads Feelcraft with minimal context overhead.
+- **Automated Live-URL Visual Auditor (`feelcraft/scripts/audit-live-url.mjs`):** Zero-hard-dependency Playwright CLI auditing `375×812` &amp; `1440×900` × light/dark, dark-mode reload FOUC, screenshots, and full `audit-dom-runtime.js` checks in one command.
+- **Framework Stack Recipes (`feelcraft/adapters/STACK-RECIPES.md`):** Copy-paste production wiring for Next.js App Router + Tailwind v4, shadcn/Radix/Base UI, Sonner + `UndoMutationQueue`, React Native/Expo, and Vue/Svelte/vanilla CSS.
+- **Reproducible Benchmark Eval Suite (`evals/`):** 4 real-world prompts (`evals/prompts.json`) + automated `evals/score-eval.mjs` runner for before/after A/B LLM comparisons, plus version-agnostic `v2` hero SVGs.
+- **v2.1.0 &amp; v2.0.0 Foundations:** Slop-vs-Brand Gate (Rule of 3), Strip → Anchor → Vary, State-Machine First, Functional Invariants vs. Proposed Pattern Menus, 3-Tier Fast Path, 6 zero-overlap blueprints, split showcase kits, Apple physics helpers, 3-query a11y, and Hard Errors vs. `0%`-penalty Advisory Hints.
 
 </details>
 

@@ -40,9 +40,9 @@
     <!-- Wordmark + Version Pill -->
     <text x="88" y="48" fill="#141518" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="52" font-weight="700" letter-spacing="-0.03em">Feelcraft</text>
     <g transform="translate(324, 18)">
-      <rect x="0" y="0" width="76" height="28" rx="14" fill="#FFFFFF" stroke="#D9DDE4" stroke-width="1"/>
-      <circle cx="15" cy="14" r="3.5" fill="#E03C1F"/>
-      <text x="25" y="18.5" fill="#141518" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="600">v2.0.0</text>
+      <rect x="0" y="0" width="48" height="28" rx="14" fill="#FFFFFF" stroke="#D9DDE4" stroke-width="1"/>
+      <circle cx="14" cy="14" r="3.5" fill="#E03C1F"/>
+      <text x="24" y="18.5" fill="#141518" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="600">v2</text>
     </g>
 
     <!-- Subtitle -->

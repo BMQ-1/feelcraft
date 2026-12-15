@@ -3,7 +3,7 @@
 Drop the snippet below into any workspace's `CLAUDE.md`, `AGENTS.md`, or `.cursor/rules/feelcraft.mdc` when an agent does not natively load `SKILL.md` directories:
 
 ```markdown
-## Feelcraft v2.1 (UI Ergonomics, Fluid Motion Physics, WCAG 2.2 Accessibility & Visual Craft)
+## Feelcraft v2.2 (UI Ergonomics, Fluid Motion Physics, WCAG 2.2 Accessibility & Visual Craft)
 
 Whenever building, refactoring, or reviewing user-facing interfaces (Web, Mobile, Desktop, CLI/TUI) and their supporting API mutations, apply these rules.
 
@@ -45,5 +45,6 @@ Whenever building, refactoring, or reviewing user-facing interfaces (Web, Mobile
 6. **Reference & Audit Paths (when Feelcraft folder is present):**
    - References: `references/01-cognitive-and-ux-foundations.md`, `references/02-fluid-physics-and-gestures.md`, `references/03-visual-hierarchy-and-materials.md`, `references/04-components-and-microinteractions.md`, `references/05-accessibility-and-surfaces.md`, `references/06-kinetic-atlas.md`
    - Assets: `resources/feelcraft.css`, `resources/feelcraft-showcase.css`, `examples/feelcraft-primitives.tsx`, `examples/feelcraft-showcase.tsx`
-   - Audits: `scripts/audit-feelcraft.mjs`, `scripts/audit-dom-runtime.js`
+   - Adapters: `adapters/STACK-RECIPES.md`
+   - Audits: `scripts/audit-feelcraft.mjs`, `scripts/audit-dom-runtime.js`, `scripts/audit-live-url.mjs`
 ```
