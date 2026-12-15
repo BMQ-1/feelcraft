@@ -130,11 +130,16 @@ curl -fsSL https://raw.githubusercontent.com/BMQ-1/feelcraft/main/feelcraft/adap
 
 ### Check &amp; Update
 
-- **Universal CLI (`npx skills`):** Check with `npx skills check` and update with `npx skills update`.
+- **Universal CLI (`npx skills`):** If you installed via `npx skills add`, check with `npx -y skills check` and update with `npx -y skills update`.
 - **Shell / PowerShell installers:** Re-run the `curl` or `irm` one-liner above — both installers detect your installed version and report `Updated Feelcraft vOld -> vNew` (or `already on latest`).
-- **Opt-in version checker (zero dependencies):**
+- **Opt-in version checker (works globally with zero repo clone):**
   ```bash
-  node feelcraft/scripts/check-update.mjs
+  # macOS / Linux / Git Bash
+  node ~/.agents/skills/feelcraft/scripts/check-update.mjs
+  ```
+  ```powershell
+  # Windows PowerShell
+  node "$HOME\.agents\skills\feelcraft\scripts\check-update.mjs"
   ```
 - **Release alerts:** Click **Watch → Custom → Releases** on GitHub to get notified whenever a new version ships.
 
