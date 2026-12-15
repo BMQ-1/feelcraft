@@ -14,7 +14,7 @@
 </p>
 
 <p>
-  <code>v2.2.0</code> &nbsp;&middot;&nbsp;
+  <code>v2.2.1</code> &nbsp;&middot;&nbsp;
   <code>MIT</code> &nbsp;&middot;&nbsp;
   <code>WCAG 2.2 AA</code> &nbsp;&middot;&nbsp;
   <code>Zero Dependencies</code> &nbsp;&middot;&nbsp;
@@ -127,6 +127,16 @@ Open or copy [UNIVERSAL-ADAPTERS.md](./feelcraft/adapters/UNIVERSAL-ADAPTERS.md)
 ```bash
 curl -fsSL https://raw.githubusercontent.com/BMQ-1/feelcraft/main/feelcraft/adapters/UNIVERSAL-ADAPTERS.md >> AGENTS.md
 ```
+
+### Check &amp; Update
+
+- **Universal CLI (`npx skills`):** Check with `npx skills check` and update with `npx skills update`.
+- **Shell / PowerShell installers:** Re-run the `curl` or `irm` one-liner above — both installers detect your installed version and report `Updated Feelcraft vOld -> vNew` (or `already on latest`).
+- **Opt-in version checker (zero dependencies):**
+  ```bash
+  node feelcraft/scripts/check-update.mjs
+  ```
+- **Release alerts:** Click **Watch → Custom → Releases** on GitHub to get notified whenever a new version ships.
 
 <details>
 <summary>Invocation examples (Antigravity, Claude Code, Codex, Cursor)</summary>

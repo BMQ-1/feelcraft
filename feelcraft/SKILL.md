@@ -4,7 +4,7 @@ description: Frontend design engineering, fluid interaction physics, visual hier
 license: MIT
 metadata:
   logo: logo.svg
-  version: 2.2.0
+  version: 2.2.1
 ---
 
 # Feelcraft

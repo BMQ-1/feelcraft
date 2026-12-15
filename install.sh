@@ -18,13 +18,30 @@ fi
 SRC_DIR="$TMP_DIR/repo/feelcraft"
 INSTALLED=0
 
+read_version() {
+  local skill_md="$1"
+  [ -f "$skill_md" ] || return 0
+  sed -n 's/^[[:space:]]*version:[[:space:]]*\([^[:space:]]*\).*/\1/p' "$skill_md" | head -n 1
+}
+
+NEW_VER="$(read_version "$SRC_DIR/SKILL.md")"
+[ -n "$NEW_VER" ] || NEW_VER="unknown"
+
 install_to() {
   local target_root="$1"
   local label="$2"
+  local old_ver=""
+  old_ver="$(read_version "$target_root/feelcraft/SKILL.md")"
   mkdir -p "$target_root"
   rm -rf "$target_root/feelcraft"
   cp -R "$SRC_DIR" "$target_root/feelcraft"
-  echo "  ✓ Installed for $label -> $target_root/feelcraft"
+  if [ -z "$old_ver" ]; then
+    echo "  ✓ Installed Feelcraft v$NEW_VER for $label -> $target_root/feelcraft"
+  elif [ "$old_ver" = "$NEW_VER" ]; then
+    echo "  ✓ Feelcraft v$NEW_VER already on latest (refreshed) for $label -> $target_root/feelcraft"
+  else
+    echo "  ✓ Updated Feelcraft v$old_ver -> v$NEW_VER for $label -> $target_root/feelcraft"
+  fi
   INSTALLED=$((INSTALLED + 1))
 }
 
@@ -36,5 +53,5 @@ install_to() {
 install_to "$HOME/.agents/skills" "Universal (.agents)"
 
 echo ""
-echo "Done! Feelcraft installed in $INSTALLED location(s)."
+echo "Done! Feelcraft v$NEW_VER installed in $INSTALLED location(s)."
 echo "Try it in your agent: /feelcraft  or  \$feelcraft  or  'Use feelcraft on this project'"
