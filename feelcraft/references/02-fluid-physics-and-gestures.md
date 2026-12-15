@@ -177,4 +177,5 @@ export function rubberBandApple(overshoot: number, dimension: number, coeff = 0.
      } catch {}
    </script>
    ```
-7. **Carousel Scroll Snap (`.fc-snap-x` / `.fc-snap-item`):** Paginated horizontal carousels and card strips must land cleanly on a whole card — never half-clipped between two cards. Use native CSS scroll snapping (`scroll-snap-type: x mandatory; scroll-snap-align: start;`) or pair custom drag carousels with `projectMomentum(v, 0.998)` to snap to the nearest whole card index.
+7. **Carousel Scroll Snap (`.fc-snap-x` / `.fc-snap-item` + `scroll-snap-stop` Pattern Menu):** Paginated horizontal carousels and card strips must land cleanly on a whole card — never half-clipped between two cards. Use native CSS scroll snapping (`scroll-snap-type: x mandatory; scroll-snap-align: start;`) or pair custom drag carousels with `projectMomentum(v, 0.998)` to snap to the nearest whole card index.
+   - **Pattern Menu (`scroll-snap-stop`):** Opt into `.fc-snap-stop-always` (`scroll-snap-stop: always`) for 1-at-a-time photo galleries, story viewers, or onboarding decks so a fast flick never skips 5 slides at once; keep the default `scroll-snap-stop: normal` for long horizontal browse rails (e.g., product shelves, media carousels) where fast scrubbing is desirable.

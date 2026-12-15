@@ -152,6 +152,44 @@ Every rule in this reference translates human perception, motor control, and cog
 
 ---
 
+### 15. Serial Position Effect
+> *Users recall and locate the first and last items in a sequence far faster than items buried in the middle.*
+
+- **Rule:** In horizontal navigation bars, mobile bottom tab bars (`3–5` items), and action menus, anchor the **core destination first** (`inline-start`) and the **primary commit or account/profile action last** (`inline-end`). Place secondary or less-frequent destinations in the middle.
+
+---
+
+### 16. Recognition Over Recall
+> *Recognizing a visible option, constraint, or target takes a fraction of the cognitive effort required to remember it from a prior screen.*
+
+- **Concrete Applications:**
+  - **Visible Active Filters:** Show active search/table filters as removable chips with a 1-click `×` clear—never hide active filters behind a collapsed popover badge.
+  - **Explicit Confirmation Targets:** Name the exact resource in destructive prompts (*"Delete `prod-api-key`?"*, never *"Delete this item?"*).
+  - **Upfront Units & Constraints:** Display currency, units (`ms`, `GB`), and password/input rules before the user triggers an error.
+
+---
+
+### 17. Zeigarnik Effect (Unfinished-Task Recovery)
+> *People remember incomplete tasks and feel sharp frustration when interrupted work vanishes.*
+
+- **Rule:** Persist in-progress form, composer, and multi-step wizard drafts locally (`localStorage` / IndexedDB / server draft) keyed by route or entity ID, and surface a quiet **"Resume draft"** affordance (with a clear *Discard* option) when the user returns.
+
+---
+
+### 18. Default Effect & Status Quo Bias
+> *Most users keep pre-selected defaults; defaults are an ethical and ergonomic design decision.*
+
+- **Rule:** Pre-select the **safest, most common, privacy-respecting** option so the happy path takes minimal effort. **Never** pre-check paid add-ons, marketing opt-ins, auto-renewing upsells, or destructive toggles.
+
+---
+
+### 19. Common Region & Uniform Connectedness
+> *Elements enclosed in one subtle boundary—or joined by an explicit visual line—are immediately parsed as a unified group.*
+
+- **Rule:** Group atomic controls or related metadata inside **one shared subtle region** rather than boxing every single link or row in its own bordered card. Use **explicit visual connectors** (stepper progress lines, file-tree guide rails, reply thread lines) whenever parent-child or sequential relationships matter.
+
+---
+
 ## 2. The 8 Design Foundations
 
 Great interfaces balance human needs for **safety/predictability**, **understanding**, **achievement**, and **joy** across eight foundational pillars:

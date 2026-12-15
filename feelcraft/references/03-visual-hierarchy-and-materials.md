@@ -155,6 +155,12 @@ When two nearby visual properties are slightly different (`<15%` apart), the hum
 - **`4px` Rhythm Scale:** All margins, paddings, gaps, and control dimensions sit on multiples of `4px` (`4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96, 128px`). Reserve `2px` strictly for micro-optical nudges.
 - **Standard Control Heights:** Compact desktop (`32px`), default desktop (`36px–40px`), touch targets & primary CTAs (`44px–48px`).
 - **Gestalt Proximity Heuristic (`Outer Gap >= 2× Inner Gap`):** Never space every line and section with identical gaps—even spacing makes unrelated blocks read as one flat wall. As a **proposed starting default**, keep intra-group spacing tight (e.g., `4px–8px` between a label and its field or metadata pair) and separate distinct groups by **at least `2×` the inner gap** (`>= 16px–24px`), flexing freely for dense tables or intentional editorial grids.
+- **Spatial Consistency Invariant:**
+  - Lock outer page margins across sibling routes to one shared gutter token (`--fc-page-gutter`: `20px` mobile, `28px` `>= 768px` in [feelcraft.css](../resources/feelcraft.css)) so views never jump sideways on navigation.
+  - Keep **card padding `>=` internal sibling gap** (`padding: 20px` with `gap: 12px–16px`) so content visually belongs inside its container rather than floating closer to the border than to its own siblings.
+- **Proposed Margin & Padding Pattern Menu (Flexible Defaults):**
+  - **Asymmetric Control Padding:** Give buttons, pills, and chips wider horizontal breathing room than vertical (`padding-inline ≈ 1.5–2× padding-block`, e.g., `8px 16px`) so labels feel optically balanced.
+  - **Proportional Container Padding:** Start containers at `>= 1` line-height of internal padding (`~5–8%` on wide editorial panels), overriding freely for dense operational tables or compact toolbars.
 - **Concentric Corners:** Compute nested corner radii mathematically so outer and inner arcs share the same center point:
   $$R_{\text{inner}} = \max(4\text{px},\; R_{\text{outer}} - P)$$
   (Provided via `.fc-concentric-outer` / `.fc-concentric-inner` in [feelcraft.css](../resources/feelcraft.css).)

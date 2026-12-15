@@ -14,7 +14,7 @@
 </p>
 
 <p>
-  <code>v2.2.1</code> &nbsp;&middot;&nbsp;
+  <code>v2.3.0</code> &nbsp;&middot;&nbsp;
   <code>MIT</code> &nbsp;&middot;&nbsp;
   <code>WCAG 2.2 AA</code> &nbsp;&middot;&nbsp;
   <code>Zero Dependencies</code> &nbsp;&middot;&nbsp;
@@ -35,7 +35,7 @@
   <img src="./assets/divider-kinematic.svg" width="100%" alt="" />
 </p>
 
-## Why Feelcraft v2.2
+## Why Feelcraft v2.3
 
 Most UI prompts either dump vague aesthetic advice or force one rigid house style onto every product. Feelcraft separates **non-negotiable functional invariants** from **proposed visual pattern menus** — and pairs **Strip → Anchor → Vary** with a **Slop-vs-Brand Gate (Rule of 3)** so it never fights a real brand or falls into one repetitive AI template.
 
@@ -163,7 +163,7 @@ curl -fsSL https://raw.githubusercontent.com/BMQ-1/feelcraft/main/feelcraft/adap
 
 | # | Blueprint | Focus | File |
 | :- | :--- | :--- | :--- |
-| **01** | **Cognitive &amp; UX Foundations** | Fitts, Hick, Miller, Doherty, Postel, Tesler auto-derivation, Goal Gradient, Aesthetic-Usability, 8 Design Foundations, Wayfinding 4Q, Additive Subtraction &amp; use-case playbook | [01-cognitive-and-ux-foundations.md](./feelcraft/references/01-cognitive-and-ux-foundations.md) |
+| **01** | **Cognitive &amp; UX Foundations** | 19 cognitive laws (incl. Serial Position, Recognition over Recall, Zeigarnik drafts, Safe Defaults, Common Region/Connectedness), 8 Design Foundations, Wayfinding 4Q, Additive Subtraction &amp; use-case playbook | [01-cognitive-and-ux-foundations.md](./feelcraft/references/01-cognitive-and-ux-foundations.md) |
 | **02** | **Fluid Physics &amp; Gestures** | Frequency-gated `< 300ms` timing, Apple spring presets &amp; exponential momentum projection, dimension-aware rubber-banding, `grabOffset`, interruptibility, `100svh`/`100dvh`, velocity-gated chrome &amp; theme switches | [02-fluid-physics-and-gestures.md](./feelcraft/references/02-fluid-physics-and-gestures.md) |
 | **03** | **Visual Hierarchy &amp; Materials** | Same-hue neutral ramps, `DESIGN.md` token extraction, "No Accidental Near-Matches", translucent glass + `mask-image` scroll fades, optical alignment &amp; logo balance, eased scrims, typography precision &amp; responsive layouts | [03-visual-hierarchy-and-materials.md](./feelcraft/references/03-visual-hierarchy-and-materials.md) |
 | **04** | **Components &amp; Micro-Interactions** | Data tables, forms/wizards (live password strength + 1s peek, explained disabled states), overlays, toast stacking, 8 sidebars, Undo Queue, OTP split, Safe Triangle, connected steppers, swipe-to-action, slide/type-to-confirm &amp; stack notes | [04-components-and-microinteractions.md](./feelcraft/references/04-components-and-microinteractions.md) |
@@ -176,9 +176,9 @@ Core `Operate` tokens and primitives stay lean and cleanly separated from option
 
 | File | Layer | Contents |
 | :--- | :--- | :--- |
-| [feelcraft/SKILL.md](./feelcraft/SKILL.md) | Entry | Lean (`<= 16 KB`) progressive-disclosure workflow: 3-Tier Fast Path, Strip → Anchor → Vary, State-Machine First, 13 API Traps &amp; Quick Reference |
+| [feelcraft/SKILL.md](./feelcraft/SKILL.md) | Entry | Lean (`<= 16 KB`) progressive-disclosure workflow: 3-Tier Fast Path, Strip → Anchor → Vary, State-Machine First, 14 API Traps &amp; Quick Reference |
 | [feelcraft/adapters/STACK-RECIPES.md](./feelcraft/adapters/STACK-RECIPES.md) | Recipes | Copy-paste integration for Next.js + Tailwind v4, shadcn/Radix/Base UI, Sonner + `UndoMutationQueue`, React Native/Expo, Vue/Svelte |
-| [feelcraft/resources/feelcraft.css](./feelcraft/resources/feelcraft.css) | Core CSS | 44 `--fc-*` tokens, same-hue ramps, `.fc-glass`, `.fc-scroll-fade`, `.fc-anchor-target`, `.fc-snap-x`, 3-query a11y, bleed nav, eased scrims &amp; theme switches |
+| [feelcraft/resources/feelcraft.css](./feelcraft/resources/feelcraft.css) | Core CSS | 45 `--fc-*` tokens (incl. `--fc-page-gutter`), same-hue ramps, `.fc-glass`, `.fc-scroll-fade`, `.fc-anchor-target`, `.fc-snap-x` / `.fc-snap-stop-always`, 3-query a11y, bleed nav, eased scrims &amp; theme switches |
 | [feelcraft/resources/feelcraft-showcase.css](./feelcraft/resources/feelcraft-showcase.css) | Showcase CSS | Optional layer: directional hover wipe, async submit pill, rubber scrubber, artboard stage &amp; 6-wedge radial wheel |
 | [feelcraft/examples/feelcraft-primitives.tsx](./feelcraft/examples/feelcraft-primitives.tsx) | Core TSX | 22 exports: Safe Triangle, `OtpInput`, `UndoMutationQueue` (with hover/focus/hidden pause), `projectMomentum`, `rubberBandApple`, `relativeSpringVelocity`, `createVelocityTracker`, `computeGrabOffset`, `useVelocityChrome`, `useHoldToConfirm` &amp; theme switchers |
 | [feelcraft/examples/feelcraft-showcase.tsx](./feelcraft/examples/feelcraft-showcase.tsx) | Showcase TSX | 7 exports: ray-intersected directional hover (`detectBoxEntryEdge`, `bindDirectionalHover`), `computeRubberScrub` &amp; radial `atan2` wheel solvers |
@@ -196,7 +196,7 @@ Feelcraft ships two zero-dependency auditors designed to catch real accessibilit
 ### 1. Static Heuristic Hint Scanner (`audit-feelcraft.mjs`)
 
 Scans plain CSS, CSS Modules, Tailwind v3/v4, React, Vue, Svelte, and HTML after stripping comments, and cleanly separates:
-- **Hard Errors (affect score):** Universal engineering &amp; accessibility bugs (`focus-ring-removed`, `transition-all`, `layout-animation`, `hover-only-trap`, `hover-font-weight`, `thin-small-text`, `animate-presence-sync`, `blocking-confirm`, `linear-spatial`, `scale-zero-entrance`).
+- **Hard Errors (affect score):** Universal engineering &amp; accessibility bugs (`focus-ring-removed`, `state-border-width-shift`, `transition-all`, `layout-animation`, `hover-only-trap`, `hover-font-weight`, `thin-small-text`, `animate-presence-sync`, `blocking-confirm`, `linear-spatial`, `scale-zero-entrance`).
 - **Advisory Hints (`0%` score penalty):** Contextual, aesthetic, and **2nd-gen slop-stacking** leads (`100dvh`, `hover:scale-105`, `duration-500`, brand gradients/glows, tracked uppercase, emoji, fake pulsing green status dots) reported for human judgment without tanking your score.
 
 ```bash
@@ -219,7 +219,7 @@ node feelcraft/scripts/audit-live-url.mjs http://localhost:3000 --out ./audit-sh
 ## Deep Dives
 
 <details>
-<summary>13 LLM API-Trap Guardrails (bugs AI coding agents repeatedly make)</summary>
+<summary>14 LLM API-Trap Guardrails (bugs AI coding agents repeatedly make)</summary>
 
 1. **Motion `damping` != Apple damping ratio** — In Motion/Framer Motion, `damping` is a raw physics coefficient; use `{ type: 'spring', bounce: 0, duration: 0.4 }` by default and `bounce: 0.2` only after a flick.
 2. **Momentum projection != `v² / (2a)`** — Use Apple's exponential decay `(v / 1000) * d / (1 - d)` (`d = 0.998`) to pick snap targets.
@@ -234,17 +234,17 @@ node feelcraft/scripts/audit-live-url.mjs http://localhost:3000 --out ./audit-sh
 11. **Use `AnimatePresence mode="popLayout"`, not `mode="sync"`** — Keeps in-place swaps layout-stable without jumping.
 12. **Never initialize dark mode only inside React `useEffect` / hydration** — Use a tiny blocking `<script>` in `<head>` before first paint to eliminate dark-mode reload flash (FOUC).
 13. **Never build forms with `<div>` + `<button onClick>` instead of `<form onSubmit>`** — Bare `<div>` wrappers silently break native `Enter`-to-submit and browser autofill semantics.
+14. **Never mutate `border-width` on state change or strip `outline` on `box-shadow` rings** — Mutating `border-width` on `:focus`/`:hover` shifts layout (`state-border-width-shift`); pair `ring-2` with `outline-2 outline-transparent` so `forced-colors` keeps focus visible.
 
 </details>
 
 <details>
-<summary>What's new in Feelcraft v2.2.0</summary>
+<summary>What's new in Feelcraft v2.3.0</summary>
 
-- **Lean `SKILL.md` (`<= 16 KB`):** Trimmed duplicated prose formulas out of `SKILL.md` in favor of crisp progressive-disclosure triggers (`Read references/0X-*.md when...`) so every AI model loads Feelcraft with minimal context overhead.
-- **Automated Live-URL Visual Auditor (`feelcraft/scripts/audit-live-url.mjs`):** Zero-hard-dependency Playwright CLI auditing `375×812` &amp; `1440×900` × light/dark, dark-mode reload FOUC, screenshots, and full `audit-dom-runtime.js` checks in one command.
-- **Framework Stack Recipes (`feelcraft/adapters/STACK-RECIPES.md`):** Copy-paste production wiring for Next.js App Router + Tailwind v4, shadcn/Radix/Base UI, Sonner + `UndoMutationQueue`, React Native/Expo, and Vue/Svelte/vanilla CSS.
-- **Reproducible Benchmark Eval Suite (`evals/`):** 4 real-world prompts (`evals/prompts.json`) + automated `evals/score-eval.mjs` runner for before/after A/B LLM comparisons, plus version-agnostic `v2` hero SVGs.
-- **v2.1.0 &amp; v2.0.0 Foundations:** Slop-vs-Brand Gate (Rule of 3), Strip → Anchor → Vary, State-Machine First, Functional Invariants vs. Proposed Pattern Menus, 3-Tier Fast Path, 6 zero-overlap blueprints, split showcase kits, Apple physics helpers, 3-query a11y, and Hard Errors vs. `0%`-penalty Advisory Hints.
+- **5 Code-Changing Cognitive Laws (`01-`):** Added Serial Position Effect, Recognition Over Recall (active filter chips, explicit target names in confirmations), Zeigarnik Effect (draft persistence + resume), Default Effect (safe, honest smart defaults), and Common Region / Uniform Connectedness (grouping without card-box bloat).
+- **Zero Geometry-Shift &amp; `forced-colors` Integrity:** Added `state-border-width-shift` Hard Error to `audit-feelcraft.mjs`, `outline-2 outline-transparent` `forced-colors` ring guardrail in `05-` &amp; `STACK-RECIPES.md`, and Single-Source-of-Truth unread/notification badge rules + unread row cue menu in `04-`.
+- **Layout &amp; Carousel Polish:** Added shared `--fc-page-gutter` + `padding >= gap` container discipline and `.fc-snap-stop-always` (`scroll-snap-stop: always` vs. `normal` carousel menu) in `02-`, `03-`, and `feelcraft.css`.
+- **v2.2.x Foundation:** Lean `<= 16 KB` `SKILL.md`, `audit-live-url.mjs` Playwright runner, `STACK-RECIPES.md`, `evals/` benchmark suite, and opt-in `check-update.mjs` version checker.
 
 </details>
 

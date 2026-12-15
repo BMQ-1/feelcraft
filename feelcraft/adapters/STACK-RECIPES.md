@@ -74,8 +74,9 @@ Never scale popovers from `center` or `scale(0)`. Bind `transform-origin` to the
 }
 ```
 
-### Fix Default Focus-Ring & Concentric Radius Traps
-- **Focus rings:** Replace bare `focus:outline-none` in generated shadcn primitives with `focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fc-accent)]` so keyboard focus is never stripped.
+### Fix Default Focus-Ring, `forced-colors` & Geometry-Shift Traps
+- **Focus rings & `forced-colors` trap:** Replace bare `focus:outline-none` in generated shadcn primitives with `focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fc-accent)]`. If you use a `box-shadow` ring (`focus-visible:ring-2`), **never** pair it with bare `outline-none` — Windows High Contrast (`forced-colors: active`) strips `box-shadow`; always pair with `focus-visible:outline-2 focus-visible:outline-transparent` so the OS draws a visible focus outline.
+- **Zero state-change geometry shift:** Never mutate `border-width` on `:focus`, `:hover`, `:active`, or selected states (e.g. `focus:border-2` on a `1px` input shifts text by `1px`). Use `outline`, `ring-2` + `outline-transparent`, or reserve a constant `border-2 border-transparent`.
 - **Concentric radii:** If a `DialogContent` has `rounded-xl` (`12px`) and `p-2` (`8px`), give inner cards/buttons `rounded-[4px]` ($R_{\text{inner}} = \max(4, R_{\text{outer}} - \text{padding})$).
 
 ### Zero-Lag `cmdk` Arrow-Key Navigation

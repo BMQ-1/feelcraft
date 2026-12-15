@@ -69,8 +69,15 @@
   --fc-glass-border:     rgba(20, 21, 24, 0.10);
   --fc-glass-highlight:  inset 0 1px 0 rgba(255, 255, 255, 0.65);
 
-  /* 5c. Layout Anchor Offset Token (v2.1) */
+  /* 5c. Layout Anchor & Gutter Tokens (v2.1 / v2.3) */
   --fc-header-h:         64px;
+  --fc-page-gutter:      20px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --fc-page-gutter:    28px;
+  }
 }
 
 /* Dark Mode — Graphite Luminance Ramp (Depth from Surface Steps, Not Shadows) */
@@ -926,7 +933,7 @@ html.fc-theme-crossfade .fc-option-card {
   scroll-margin-top: calc(var(--fc-header-h, 64px) + 24px);
 }
 
-/* J. Horizontal Carousel Scroll Snap (v2.1 — lands cleanly on whole cards) */
+/* J. Horizontal Carousel Scroll Snap (v2.1 / v2.3 — lands cleanly on whole cards) */
 .fc-snap-x {
   display: flex;
   overflow-x: auto;
@@ -936,4 +943,8 @@ html.fc-theme-crossfade .fc-option-card {
 .fc-snap-item {
   flex: 0 0 auto;
   scroll-snap-align: start;
+}
+/* Opt-in modifier for 1-at-a-time photo/onboarding decks (prevents skipping slides) */
+.fc-snap-stop-always {
+  scroll-snap-stop: always;
 }

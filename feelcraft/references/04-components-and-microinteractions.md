@@ -22,7 +22,7 @@ Dense data tables fail when they jitter on sort, lose context on scroll, choke o
   - Apply `font-variant-numeric: tabular-nums` on every numeric, currency, percentage, and date column, and right-align numeric columns (`text-align: end`) so decimal points align vertically.
 - **Filtering, Forgiving Fuzzy Search & Recent Searches:**
   - Filter local datasets live (`<400ms` Doherty threshold); debounce remote queries (`150–250ms`) and abort stale requests via `AbortController`.
-  - Support **forgiving fuzzy search**: tolerate minor typos, partial tokens, and case/diacritic differences, highlight matched substrings, display live match count (`"24 of 180 rows"`) in a polite status region, render active filters as removable chips, and always provide a 1-click **"Clear filters"** action when results hit zero.
+  - Support **forgiving fuzzy search**: tolerate minor typos, partial tokens, and case/diacritic differences, highlight matched substrings, display live match count (`"24 of 180 rows"`) in a polite status region, keep every active filter visible as a removable `×` chip (**Recognition Over Recall** — never hide active query/filter state inside collapsed menus), and always provide a 1-click **"Clear filters"** action when results hit zero.
   - **Recent searches (Pattern Menu option):** On search input focus before typing, surface the last `3–5` recent queries for 1-tap re-run with per-item remove (`×`) and `Clear all`.
 - **URL-Addressable UI State / Deep Links (Invariant):**
   - Sync meaningful view state — active tab, search query, table filters, sort column/direction, pagination, and open detail drawer/item — to URL params or routes (`URLSearchParams` / router state) so page reload, Back/Forward navigation, and shared links always restore the exact screen and state.
@@ -58,8 +58,10 @@ Dense data tables fail when they jitter on sort, lose context on scroll, choke o
   - **Reward early, validate late:** Never show red errors while a user is typing their first attempt. Validate on `blur` (once touched) or on submit; once a field is invalid, clear or revalidate **live on `input`** so the error disappears the instant they fix it.
   - **Inline errors:** Bind via `aria-invalid="true"` and `aria-describedby="<field>-error"`. Always pair color with an icon and concrete fix text (WCAG 1.4.1 — never color alone, e.g., `"Use at least 8 characters"` not `"Invalid"`).
   - **Error summary (on submit with multiple errors):** Render a top-of-form alert summary (`role="alert"`, `tabindex="-1"`, focused on submit) listing each failing field as a clickable anchor that focuses the exact input.
-- **Autosave & Dirty-State Guard:**
-  - For long forms or settings editors, autosave drafts on blur or `800–1200ms` idle debounce, surfacing a quiet non-blocking status (`Saving…` → `Saved 12:04`).
+- **Zero State-Change Geometry Shift (Invariant):**
+  - Never mutate `border-width` (or `padding` / `font-weight`) on `:focus`, `:hover`, `:active`, or `[aria-selected]` — changing `1px` to `2px` border adds `+2px`/`+4px` box height and makes every field/button below jump. Use native `:focus-visible` `outline`, a `box-shadow` ring paired with `outline-2 outline-transparent` (preserving Windows High Contrast / `forced-colors` visibility), or reserve constant border width (`border-2 border-transparent` at rest, changing only `border-color`).
+- **Autosave, Zeigarnik Draft Persistence & Dirty-State Guard:**
+  - For long forms, composers, or multi-step wizards, persist unfinished drafts and current step state (**Zeigarnik Draft Persistence** — local storage or server draft) on blur or `800–1200ms` idle debounce, surfacing a quiet non-blocking status (`Saving…` → `Saved 12:04`) and a clear *"Resume draft"* / *"2 steps left"* cue on return so interrupted work is never lost.
   - For explicit-save forms, track `isDirty`: guard in-app route changes with an inline confirmation dialog and attach `beforeunload` only while `isDirty === true` (remove immediately on save/reset).
 - **Live Password Strength + 1s Last-Character Peek:**
   - Evaluate strength and requirement checkmarks live as the user types (length, character mix, common-password check) — never wait until submit.
@@ -108,6 +110,13 @@ Dense data tables fail when they jitter on sort, lose context on scroll, choke o
 - **Accessibility & Dismissal:**
   - Use `role="status"` (`aria-live="polite"`) for non-critical updates and `role="alert"` (`aria-live="assertive"`) only for urgent failures. Never steal keyboard focus when a toast appears.
   - Support swipe-to-dismiss (horizontal on desktop/mobile, upward if top-anchored) plus a `>=36×36px` hit-slop close button.
+- **Single-Source-of-Truth Unread & Notification Badges (Invariant):**
+  - Derive every unread/notification badge count directly from the underlying list/store state (never maintain a separate manual counter that drifts out of sync).
+  - Hide the badge cleanly at `0` (never render a stuck `"0"` pill), and decrement/clear optimistically (`0ms`) the moment an item is opened or marked read (with rollback on error).
+  - **Unread Row Visual Cue — Proposed Pattern Menu *(choose one per product tone)*:**
+    1. **`6px` accent dot** beside the leading edge of unread rows, OR
+    2. **Subtle surface tint** differentiating unread rows from read rows, OR
+    3. **Title weight shift** (e.g., `600` unread vs `400` read — kept constant across hover/active to avoid reflow).
 
 ---
 
@@ -314,7 +323,7 @@ Every micro-interaction below must respect `prefers-reduced-motion: reduce` (rep
   - Why `blur(2px)`: hides the mid-frame overlap where two crisp stroke icons briefly collide. Hold the check state for `1600ms` and announce `"Copied"` in an `sr-only` polite live region.
 
 ### 3. High-Stakes Confirmation Escalation (Hold / Slide / Type-to-Confirm)
-Choose the confirmation mechanic proportional to irreversibility (never default to a blocking `window.confirm()`):
+Choose the confirmation mechanic proportional to irreversibility (never default to a blocking `window.confirm()`). Always apply **Recognition Over Recall** by naming the explicit target entity in confirmation copy (e.g., *"Delete `acme-prod`?"* rather than *"Delete this item?"*):
 - **Hold-to-confirm (`~1.2s`):** For irreversible single-item or credential actions (e.g., revoking an API key, permanent row deletion) where an Undo toast isn't possible:
   - Fill a background progress sweep via `transform: scaleX(0 -> 1)` (`transform-origin: left center`, `1200ms linear`) on `pointerdown` or `Space`/`Enter` keydown.
   - Releasing before `1200ms` (`pointerup`, `pointerleave`, `pointercancel`, `keyup`) cancels cleanly and snaps the bar back in `150ms ease-out`.

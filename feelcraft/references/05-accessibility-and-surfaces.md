@@ -20,7 +20,8 @@ Bake all three signals into every component system — never treat reduced motio
 ### 3. Semantic Landmarks, Heading Hierarchy & Roving `tabindex`
 - **Landmarks:** Structure pages with `<header>`, `<nav aria-label="...">`, `<main>`, `<aside>`, and `<footer>`, plus a skip-to-content link.
 - **Heading Hierarchy:** One `<h1>` per view; never skip heading levels (`h1 -> h3`) solely for visual sizing (use utility classes for size).
-- **Focus Management:** Visible `:focus-visible` (`2px` outline, `2px` offset) on every interactive control — **never remove focus rings**. Trap focus inside modals/`Cmd+K` menus and restore focus to the trigger element on `Esc`.
+- **Focus Management & `forced-colors` Focus Ring Trap:** Visible `:focus-visible` (`2px` outline, `2px` offset) on every interactive control — **never remove focus rings**. Never pair `box-shadow` focus rings (e.g., Tailwind `ring-2`) with bare `outline-none` because Windows High Contrast (`forced-colors: active`) strips `box-shadow`, leaving keyboard users blind — always pair `box-shadow` rings with `outline-2 outline-transparent` or use native `:focus-visible` outlines directly. Trap focus inside modals/`Cmd+K` menus and restore focus to the trigger element on `Esc`.
+- **Zero State-Change Geometry Shift:** Never mutate `border-width` on `:focus`, `:hover`, `:active`, or selected states (changing `1px` to `2px` shifts layout/text by `1px`). Use `outline`, a `box-shadow` ring + `outline-transparent`, or a constant `border-2 border-transparent` reserved upfront.
 - **Roving `tabindex`:** For composite widgets (toolbars, tablists, radio groups, menus, grids), keep `tabIndex={0}` on the single active item and `tabIndex={-1}` on siblings so `Tab` enters/exits the group cleanly while `Arrow` keys move inside it (`transition: none` on arrow-key highlight).
 
 ### 4. ARIA Wiring

@@ -3,7 +3,7 @@
 Drop the snippet below into any workspace's `CLAUDE.md`, `AGENTS.md`, or `.cursor/rules/feelcraft.mdc` when an agent does not natively load `SKILL.md` directories:
 
 ```markdown
-## Feelcraft v2.2 (UI Ergonomics, Fluid Motion Physics, WCAG 2.2 Accessibility & Visual Craft)
+## Feelcraft v2.3 (UI Ergonomics, Fluid Motion Physics, WCAG 2.2 Accessibility & Visual Craft)
 
 Whenever building, refactoring, or reviewing user-facing interfaces (Web, Mobile, Desktop, CLI/TUI) and their supporting API mutations, apply these rules.
 
@@ -18,18 +18,18 @@ Whenever building, refactoring, or reviewing user-facing interfaces (Web, Mobile
 1. **Color, Materials, Typography, Optical Craft & `4px` Grid:**
    - Keep neutral grays in one hue (never mix warm and cool grays), harmonize semantic hues, and declare `color-scheme: dark`/`light` + thin scrollbars (`scrollbar-width: thin`). Build dark-mode depth via stepped surface luminance + `1px` hairlines (`6–10%`).
    - For floating translucent chrome, use `backdrop-filter: blur(20px) saturate(180%)` + `1px` bright top catch-light + `mask-image` scroll-edge fade; never stack light translucent layers on each other. Use multi-stop eased scrims over media, tint shadows on colored surfaces, and fade overlapping elements via parent opacity.
-   - Snap spacing and control heights (`32/36/44px`) to a `4px` grid (`Outer >= 2× Inner` proximity heuristic) using CSS logical properties (`padding-inline`, `text-align: start`). Bleed active nav highlights outward (negative inline inset), add `scroll-margin-top` to `[id]` anchor targets, and use `100svh` for scrollable full-screen mobile heroes (`100dvh` valid for fixed app shells/chat composers).
+   - Snap spacing and control heights (`32/36/44px`) to a `4px` grid (shared `--fc-page-gutter`, `padding >= gap`, `Outer >= 2× Inner` heuristic) using CSS logical properties (`padding-inline`, `text-align: start`). Bleed active nav highlights outward (negative inline inset), add `scroll-margin-top` to `[id]` anchor targets, and use `100svh` for scrollable full-screen mobile heroes (`100dvh` valid for fixed app shells/chat composers).
    - Scale primary `h1`/`h2` headings `>= 1.5×` body (compact `1.15×–1.35×` `h3`/card titles are fine in dense dashboards), avoid thin weights (`100–300`) on `<14px` text, pair size-specific tracking (`-0.02em` display, `~0` body) with inverse leading (`1.05` display / `1.5` body) and `font-optical-sizing: auto`, keep prose `60–75ch`, and apply `tabular-nums`, `slashed-zero` on codes, `hanging-punctuation: first` on quotes, `white-space: nowrap` on buttons, `text-wrap: balance/pretty`, and `-webkit-font-smoothing: antialiased`.
    - Obey concentric radii ($R_{\text{outer}} = R_{\text{inner}} + \text{padding}$), optically nudge asymmetric icons (play/carets), balance logo strips by perceived area, and use specific nav labels (*"Progress"* over *"Home"*).
 
 2. **Motor Ergonomics, 3-Query Accessibility & Forgiving Forms:**
    - Expand small icon buttons to `>= 44×44px` via invisible hit slop (`::after { inset: -8px }` or native `hitSlop`) and respect `env(safe-area-inset-*)`. Pair primary and bottom-tab nav icons with visible labels.
-   - Style `:focus-visible` (`2px` outline), trap focus in modals/`Cmd+K` (restoring focus on `Esc`), use semantic landmarks/roving `tabindex`, and gate hover-only reveals inside `@media (hover: hover)`.
+   - Style `:focus-visible` (`2px` outline; pair `box-shadow` rings with `outline-transparent` for `forced-colors` and never mutate `border-width` on `:focus`/`:hover`/`:active`), trap focus in modals/`Cmd+K` (restoring focus on `Esc`), use semantic landmarks/roving `tabindex`, and gate hover-only reveals inside `@media (hover: hover)`.
    - Wrap inputs in `<form onSubmit>` (never bare `<div>` + `onClick`), use persistent top labels (never placeholder-only), wire `enterkeyhint="next" | "done" | "search"`, strip formatting silently (Postel's Law), tolerate minor search typos, auto-derive predictable fields (Tesler's Law), pre-fill onboarding progress to `30–40%` (Goal Gradient), validate lazily (*reward early, punish late*) with example-driven inline errors, sync view state to URL params, explain why disabled buttons are gray, and wire OTP inputs with `autocomplete="one-time-code"` + paste splitting.
    - Protect flyout submenus with a Safe Submenu Pointer Triangle (cleaning up timers on unmount) and use Tooltip Skip-Delay (`400ms` first, `0ms` & no animation on warm siblings).
 
 3. **Perceived Speed (`<400ms`), Attention & Safe Undo Lifecycle:**
-   - Apply `0ms` optimistic UI updates with rollback on error, send `Idempotency-Key` headers on mutations, and use same-bounds zero-CLS Skeleton Loaders (`120ms` delay) + SWR/prefetching. Bridge distant updates (Change Blindness) and show real intermediate milestones on `>1s` waits (Honest Labor Illusion — never fake delays).
+   - Apply `0ms` optimistic UI updates with rollback on error, derive unread/notification badges from a single source of truth (hide at `0`, clear optimistically), send `Idempotency-Key` headers on mutations, and use same-bounds zero-CLS Skeleton Loaders (`120ms` delay) + SWR/prefetching. Bridge distant updates (Change Blindness) and show real intermediate milestones on `>1s` waits (Honest Labor Illusion — never fake delays).
    - For reversible deletions, use a 5-second Undo Toast that **pauses on hover, focus, and `document.hidden`**, flushes via `keepalive: true` on `pagehide` and `beforeunload` (**never on `visibilitychange`**), and calls `rollbackUI()` if the commit or keepalive request fails (`!res.ok`).
 
 4. **Fluid Motion Physics, Gestures & Zero-FOUC Theming:**
