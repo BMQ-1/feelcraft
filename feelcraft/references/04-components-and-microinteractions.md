@@ -20,9 +20,12 @@ Dense data tables fail when they jitter on sort, lose context on scroll, choke o
   - Make column header triggers real `<button>` elements inside `<th>` with `aria-sort="ascending" | "descending" | "none"`.
   - Use stable sorting (preserve secondary order on ties) and show a subtle directional icon only on the active column (hovering inactive sortable headers reveals a muted preview icon).
   - Apply `font-variant-numeric: tabular-nums` on every numeric, currency, percentage, and date column, and right-align numeric columns (`text-align: end`) so decimal points align vertically.
-- **Filtering & Forgiving Fuzzy Search:**
+- **Filtering, Forgiving Fuzzy Search & Recent Searches:**
   - Filter local datasets live (`<400ms` Doherty threshold); debounce remote queries (`150–250ms`) and abort stale requests via `AbortController`.
   - Support **forgiving fuzzy search**: tolerate minor typos, partial tokens, and case/diacritic differences, highlight matched substrings, display live match count (`"24 of 180 rows"`) in a polite status region, render active filters as removable chips, and always provide a 1-click **"Clear filters"** action when results hit zero.
+  - **Recent searches (Pattern Menu option):** On search input focus before typing, surface the last `3–5` recent queries for 1-tap re-run with per-item remove (`×`) and `Clear all`.
+- **URL-Addressable UI State / Deep Links (Invariant):**
+  - Sync meaningful view state — active tab, search query, table filters, sort column/direction, pagination, and open detail drawer/item — to URL params or routes (`URLSearchParams` / router state) so page reload, Back/Forward navigation, and shared links always restore the exact screen and state.
 - **Sticky Headers & Leading Columns:**
   - Use `position: sticky; inset-block-start: 0; z-index: 2` on `<thead> th` and `position: sticky; inset-inline-start: 0; z-index: 1` on the primary identifier column (corner intersection cell gets `z-index: 3`) with an opaque surface token so scrolling cells never bleed through.
   - Show a subtle edge shadow or `mask-image` fade only when scrolled away from the edge (`scrollLeft > 0` / `scrollTop > 0`).
@@ -39,10 +42,15 @@ Dense data tables fail when they jitter on sort, lose context on scroll, choke o
 
 ### 2. Forms & Multi-Step Wizards
 
-- **Field Hierarchy & Layout:**
-  - Default to a single-column vertical flow (`max-width: 560px–640px` for form body) so the eye scans straight down. Pair short related fields only when semantically coupled (e.g., City + State + ZIP, Expiry + CVC).
-  - Place labels above inputs (never placeholder-only labels). Mark the minority: if most fields are required, mark optional fields `(Optional)`; if most are optional, mark required fields.
-  - Keep button labels single-line (`white-space: nowrap`) and lock button width during loading states so the submit control never shrinks or reflows.
+- **Semantic Forms & `enterkeyhint` Focus Chaining (Invariant):**
+  - Always wrap interactive inputs in a real `<form onSubmit>` with an explicit `<button type="submit">` so native `Enter` submission, password managers, and assistive tech work reliably (never simulate forms with bare `<div>` + `onClick`).
+  - Set `enterkeyhint="next"` (or native `returnKeyType="next"`) on intermediate fields and advance focus to the next input on `Enter`; set `enterkeyhint="done"` / `"send"` / `"search"` on the final field so mobile and keyboard users flow through multi-field forms without hunting for each box.
+- **Form Craft — Invariant + Proposed Pattern Menu *(options, not a single mandatory recipe)*:**
+  - **Invariants:** Persistent top labels above inputs (never placeholder-only labels), mark the minority (`(Optional)` when most fields are required, or required when most are optional), keep button labels single-line (`white-space: nowrap`), and lock button width during loading states.
+  - **Layout & Copy Pattern Menu (choose per density and domain):**
+    - *Flow:* Single-column vertical flow (`max-width: 560px–640px`) for calm consumer/onboarding forms **or** compact paired fields for semantically coupled groups (City + State + ZIP, Expiry + CVC) in high-density tools.
+    - *Example-driven inline errors:* Show concrete valid examples (`"Use format name@domain.com"`, `"At least 8 characters"`) instead of vague `"Invalid input"`.
+    - *Action-verb submit labels:* Name the exact outcome (`"Create workspace"`, `"Send invite"`, `"Save changes"`) rather than generic `"Submit"`.
   - **Explain disabled buttons ("Says why gray"):** Never leave users guessing why a primary button is disabled. Prefer keeping the control discoverable/focusable (`aria-disabled="true"`) or pairing any disabled button with a concise reason pill/tooltip right beside it (e.g., *"Pick a time first"*, *"Add at least 1 recipient"*).
   - **Smart defaults & standard `autocomplete` tokens:** Pre-select the 80% safe default option where possible, and wire standard HTML `autocomplete` attributes (`name`, `email`, `tel`, `street-address`, `address-level2`, `postal-code`, `country`, `one-time-code`) so browser/OS autofill completes the form in one tap.
   - **Live `0ms` customization preview on `input`:** For settings, theme/appearance pickers, density sliders, or card/message editors, update the preview live on every `input` event (`0ms`) rather than forcing a Save → Reload round-trip.
@@ -94,9 +102,9 @@ Dense data tables fail when they jitter on sort, lose context on scroll, choke o
 - **Visible Stack & Expansion:**
   - Cap visible toasts at **3** stacked at a consistent viewport corner (`bottom-end` on desktop, `top-center` or above bottom bar on mobile, respecting `env(safe-area-inset-*)`).
   - Collapse older toasts behind the newest with stepped scale (`1.0`, `0.95`, `0.90`) and `8px–10px` vertical peek; fan them out cleanly (`gap: 8px`) on pointer hover or keyboard focus.
-- **Timing & Pause Rules:**
+- **Timing & Pause Rules (Invariant):**
   - Auto-dismiss passive info/success toasts after `3500–4500ms`; keep **Undo** toasts open for **`5000ms`**; keep critical error toasts with recovery actions open until dismissed (or `>= 7000ms`).
-  - Pause every active countdown timer whenever the pointer hovers the stack, a toast receives focus, or the tab is backgrounded (`document.hidden`).
+  - **Pause toast & undo timers** on `:hover` (`pointerenter`), `:focus-within` (`focusin`), and when the tab is backgrounded (`document.hidden`), resuming cleanly on leave/blur/visible so users never lose an Undo window mid-read.
 - **Accessibility & Dismissal:**
   - Use `role="status"` (`aria-live="polite"`) for non-critical updates and `role="alert"` (`aria-live="assertive"`) only for urgent failures. Never steal keyboard focus when a toast appears.
   - Support swipe-to-dismiss (horizontal on desktop/mobile, upward if top-anchored) plus a `>=36×36px` hit-slop close button.
@@ -132,6 +140,18 @@ Never default to the same static 260px sidebar for every product. Match the side
 | **6** | **Accordion Sidebar** | Single-column (`240px–260px`) sidebar with inline collapsible category groups animated via `:root { interpolate-size: allow-keywords }`. | Documentation portals, knowledge bases, nested folder/project trees. |
 | **7** | **Two-Level Sidebar** | Dual-column hierarchy: a narrow primary Icon Rail (`56px`) on the far left paired with a `220px` context-specific sub-page list beside it. | Large SaaS platforms and multi-workspace tools (Linear, Slack, Discord, Notion). |
 | **8** | **Floating Panel** | Detached card sidebar inset `8px–12px` from the viewport top/bottom/left edges with concentric rounded corners (`12px–16px`) and subtle border hairline. | Spatial web apps, map/canvas dashboards, lightweight modern tools. |
+
+---
+
+### 7. Native Share & Settings User-Agency *(Proposed Pattern Menu — pick what fits the product)*
+
+- **Native Share (`navigator.share` + Copy Fallback):**
+  - Invoke `navigator.share({ title, text, url })` when available on mobile/desktop shells, falling back cleanly to `navigator.clipboard.writeText(url)` + a subtle `"Link copied"` confirmation (never hide share behind a dead button on unsupported browsers).
+- **Settings & User-Agency Options (for account-backed apps):**
+  - **Granular notification toggles by category** (e.g., Timers / Mentions / Digests / Marketing) instead of an all-or-nothing master switch.
+  - **Self-service data export** (`.csv`, `.json`, or `.zip`) so users own their data with zero lock-in.
+  - **Self-service account deletion** in Settings paired with **type-to-confirm** (see Part III §3).
+  - **Copyable build/version number** in Settings footer (1-click copy for bug reports).
 
 ---
 
@@ -177,7 +197,7 @@ Never default to the same static 260px sidebar for every product. Match the side
 
 ### 5. Undo Toasts (Optimistic Non-Blocking Recovery)
 - **Rule:** Replace blocking *"Are you sure you want to delete this?"* confirmation modals on reversible actions with immediate optimistic removal + a bottom toast containing an **`Undo`** action (`5000ms` window).
-- **Implementation (`UndoMutationQueue` in [feelcraft-primitives.tsx](../examples/feelcraft-primitives.tsx)):** Either soft-delete on the server (`deleted_at` restored on Undo) or buffer the destructive network call for `5000ms`, flushing pending mutations via `fetch(..., { keepalive: true })` on actual page unload (`pagehide` and `beforeunload`) — **never on `visibilitychange`** (switching tabs must preserve the 5-second undo window) — and invoking `rollbackUI()` if the commit or keepalive response fails (`!res.ok`).
+- **Implementation (`UndoMutationQueue` in [feelcraft-primitives.tsx](../examples/feelcraft-primitives.tsx)):** Either soft-delete on the server (`deleted_at` restored on Undo) or buffer the destructive network call for `5000ms`, **pausing the countdown on `:hover`, `:focus-within`, and `document.hidden`**, flushing pending mutations via `fetch(..., { keepalive: true })` on actual page unload (`pagehide` and `beforeunload`) — **never on `visibilitychange`** (switching tabs must preserve the 5-second undo window) — and invoking `rollbackUI()` if the commit or keepalive response fails (`!res.ok`).
 
 ### 6. Stale-While-Revalidate (SWR)
 - **Rule:** When revisiting a view or tab, render in-memory or local-storage cached data immediately (`0ms`), then fetch fresh data in the background and reconcile silently without blanking the screen.
@@ -221,8 +241,10 @@ Never default to the same static 260px sidebar for every product. Match the side
   }
   ```
 
-### 15. One-Time Code (OTP) Autofill & Paste Splitting
-- **Rule:** Verification code inputs must support both native SMS/Email autofill and pasting a multi-digit code into any digit box:
+### 15. One-Time Code (OTP) Ergonomics — Invariants + Visual Layout Menu
+- **Invariants (Always Enforced):**
+  - Support native SMS/Email autofill (`autocomplete="one-time-code"`), numeric keypad (`inputmode="numeric"`), and pasting a multi-digit code into any box (`onPaste` strips non-digits via `.replace(/\D/g, '').slice(0, length)` and distributes across boxes).
+  - Support optional `autoSubmit` on final digit with an in-flight submission lock (preventing duplicate requests) and clean focus/clear reset on verification error.
   ```html
   <input
     type="text"
@@ -232,7 +254,10 @@ Never default to the same static 260px sidebar for every product. Match the side
     maxlength="6"
   />
   ```
-  - When rendering 6 separate visual boxes, listen to `onPaste` on every box, strip non-digits (`e.clipboardData.getData('text').replace(/\D/g, '').slice(0, 6)`), distribute across all 6 boxes, focus the last filled box, and auto-submit when all 6 digits are entered.
+- **Visual Layout Pattern Menu *(choose one — never a single mandatory recipe)*:**
+  1. **`3+3` grouped boxes:** Visual gap or separator after the 3rd digit for scannable 6-digit codes.
+  2. **`6` uniform boxes:** Equal-spaced individual cells for compact auth cards.
+  3. **Single chunked input:** One semantic `<input>` with wide `letter-spacing` and `tabular-nums slashed-zero` for maximum screen-reader and autofill reliability.
 
 ### 16. Tabular Numbers (`tabular-nums`) & Slashed Zeros
 - **Rule:** Every number that changes, animates, or sits in a list, table, timer, or price tag must use monospaced tabular figures so `1` and `8` occupy identical horizontal width and never cause layout jitter. Add `slashed-zero` on access codes, license keys, and IDs so `0` and `O` are unmistakable:

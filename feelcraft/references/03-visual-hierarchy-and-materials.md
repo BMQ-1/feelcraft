@@ -14,7 +14,19 @@ Before choosing colors or typography in an existing repository, spend 30 seconds
 2. **Capture a compact `DESIGN.md` (optional for multi-screen work):** Record 5 concise blocks—*Surface & Ink Ramp*, *Brand & Semantic Accents*, *Typography Scale & Families*, *Radii & Spacing Scale*, and *Mode (`Operate` vs `Showcase`)*.
 3. **Map onto tokens:** Alias `--fc-*` tokens in [feelcraft.css](../resources/feelcraft.css) to the project's existing tokens rather than inventing a parallel palette.
 
-### B. Domain-Matched Tinted Neutral Ramps (Greenfield Scaffolds)
+### B. Domain Thesis Archetypes (Breaking Out of 1-Template Defaults)
+Before writing CSS on a greenfield screen, write a 1-line **Domain Thesis** locking 4 axes—*Surface, Type Personality, Density, 1 Accent*—so the product looks unmistakably native to its domain instead of defaulting to one generic AI look:
+
+| Domain | Surface & Temperature | Type Personality | Density | Example Accent |
+| :--- | :--- | :--- | :--- | :--- |
+| **Developer / Systems / IDE** | Deep Ink dark (`#090B10`) or crisp Graphite | Geometric sans + crisp monospace | Compact (`32–36px`) | Cobalt `#2563EB` or Signal Vermilion `#E03C1F` |
+| **Editorial / Publishing / Craft** | Warm paper (`#F6F3EC`) or stark white | Expressive serif headline + neutral sans body | Airy (`60–75ch`) | Terracotta `#C2410C` or Deep Forest `#166534` |
+| **Fintech / Enterprise SaaS** | Crisp neutral light (`#F8F9FA`) + `#FFFFFF` cards | High-legibility grotesk + `tabular-nums` | Balanced (`36–40px`) | Slate Navy `#1D4ED8` or Brand Primary |
+| **Consumer / Media / Commerce** | High-contrast white or photo-led dark canvas | Bold display (`700–800`) + friendly humanist sans | Touch-first (`44–48px`) | Brand Primary (never dimmed on imagery) |
+
+*(These are starting archetypes, not rigid buckets—always honor an existing brand system first.)*
+
+### C. Domain-Matched Tinted Neutral Ramps (Greenfield Scaffolds)
 When starting greenfield without pre-existing tokens, pick **one cohesive neutral ramp** with low chroma matched to the product's domain:
 
 | Role | Graphite (Technical / SaaS) | Warm Stone (Human / Editorial / Craft) | Deep Ink (Systems / Developer / Night) |
@@ -32,22 +44,30 @@ When starting greenfield without pre-existing tokens, pick **one cohesive neutra
 | **Light: Secondary Ink (`>=5.5:1`)** | `#4E525B` | `#595147` | `#465063` |
 | **Light: Muted Ink (`>=4.5:1`)** | `#6E737E` | `#756C60` | `#667185` |
 
-### C. Same-Hue Neutral Gray Discipline & Harmonized Semantic Colors
+### D. Same-Hue Neutral Gray Discipline & Harmonized Semantic Colors
 - **Never Mix Warm and Cool Grays:** Every neutral background, border, muted label, and divider must sit on the **same hue angle** (e.g., all cool slate-tinted or all warm stone-tinted). Pairing a warm stone border (`#ECE7DD`) with a cool blue-gray caption (`#64748B`) is an immediate AI-slop tell.
 - **Palette-Harmonized Semantic Colors:** Preserve universal semantic meaning (green = success, amber = warning, red = danger) while tuning hue, saturation, and lightness to harmonize with your neutral ramp (e.g., desaturated sage-emerald `#4CC38A` on dark graphite rather than raw `#00FF00`). Never rely on color alone for urgency or errors—pair with explicit words and an icon (WCAG 1.4.1; see [05-accessibility-and-surfaces.md](05-accessibility-and-surfaces.md)).
 - **WCAG 2.2 AA Contrast:** Normal text (`< 24px` regular or `< 18.66px` bold) must reach **`>= 4.5:1`**; large text (`>= 24px` regular or `>= 18.66px` bold `>= 700`) and UI component borders/icons must reach **`>= 3.0:1`**.
 
-### D. Von Restorff Accent Budget & Anti-Slop Guardrails
+### E. Von Restorff Accent Budget & Anti-Slop Guardrails (1st-Gen & 2nd-Gen)
 - **90% Quiet Chrome (`Operate` mode):** Keep navigation, borders, and surfaces in the neutral ramp so the single primary CTA or critical metric stands out in `<50ms`. Choose a domain-appropriate accent (Cobalt `#2563EB`, Signal Vermilion `#E03C1F`, Cinema Amber `#D97706`, Brass `#B45309`, Terracotta `#C2410C`, or the user's brand primary).
 - **Intentional vs. Unprompted Green & Purple:** Use green/purple freely for semantic states or when they belong to the user's actual brand. When unprompted, avoid default multi-stop indigo-purple-cyan or neon emerald-cyan washes.
-- **6 Unprompted LLM Clichés to Avoid (Greenfield `Operate` Defaults):**
-  *(These are default guardrails for unstyled `Operate` chrome—never let them override an intentional brand palette, marketing hero accent, editorial kicker, or consumer reaction bar.)*
+- **1st-Gen Unprompted LLM Clichés (Greenfield `Operate` Defaults):**
+  *(Never let these override an intentional brand palette, marketing hero accent, editorial kicker, or consumer reaction bar.)*
   1. Multi-stop neon gradients (`from-indigo-500 via-purple-500 to-pink-500`).
   2. Low-contrast gradient text (`bg-clip-text text-transparent`) on functional headings.
   3. Colored neon box-shadow glows (`shadow-purple-500/50`) replacing surface hierarchy.
   4. Decorative blurry color orbs floating behind dark cards.
   5. Rainbow icon boxes (every nav icon wrapped in a different saturated square).
   6. Pure `#000000` canvas paired with pure `#FFFFFF` body copy (causes OLED halation; prefer `#090B10`–`#12110F` with `#EDEDEF` ink).
+- **2nd-Gen AI-Slop Stacking Guardrail (Rule of 3):**
+  - *One subtle motif on its own is fine; **stacking 3 or more** makes an interface immediately read as AI-generated.* When 3+ of the following appear together on one screen, stop incremental polishing and run **Strip → Anchor → Vary**:
+    1. **Fake live pulsing green dots** (`animate-pulse` on static marketing badges when nothing is actually live).
+    2. **Arrows (`->`) appended to every button** across the page.
+    3. **Pill badges stacked above every section headline** + `01 / 02 / 03` numbered boxes.
+    4. **Cookie-cutter 3-icon-card rows** (`Fast / Secure / Scalable`) or colored left-accent stripes on every card.
+    5. **Default "fake-editorial" combo** (`Instrument Serif` + cream background + single italicized headline word + staccato 2-word sentences).
+    6. **Gratuitous scroll-reveal fade-up** on every single section below the fold.
 
 ---
 
@@ -134,7 +154,7 @@ When two nearby visual properties are slightly different (`<15%` apart), the hum
 
 - **`4px` Rhythm Scale:** All margins, paddings, gaps, and control dimensions sit on multiples of `4px` (`4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96, 128px`). Reserve `2px` strictly for micro-optical nudges.
 - **Standard Control Heights:** Compact desktop (`32px`), default desktop (`36px–40px`), touch targets & primary CTAs (`44px–48px`).
-- **Gestalt Proximity (`Inner Gap < Outer Gap`):** Intra-group spacing must always be noticeably tighter than inter-group spacing (e.g., `4px` between nav rows, `8px` under a group label, `24px` above the next group label).
+- **Gestalt Proximity Heuristic (`Outer Gap >= 2× Inner Gap`):** Never space every line and section with identical gaps—even spacing makes unrelated blocks read as one flat wall. As a **proposed starting default**, keep intra-group spacing tight (e.g., `4px–8px` between a label and its field or metadata pair) and separate distinct groups by **at least `2×` the inner gap** (`>= 16px–24px`), flexing freely for dense tables or intentional editorial grids.
 - **Concentric Corners:** Compute nested corner radii mathematically so outer and inner arcs share the same center point:
   $$R_{\text{inner}} = \max(4\text{px},\; R_{\text{outer}} - P)$$
   (Provided via `.fc-concentric-outer` / `.fc-concentric-inner` in [feelcraft.css](../resources/feelcraft.css).)

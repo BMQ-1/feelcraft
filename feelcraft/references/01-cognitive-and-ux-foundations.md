@@ -134,6 +134,24 @@ Every rule in this reference translates human perception, motor control, and cog
 
 ---
 
+### 13. Change Blindness (Distant-Update Cue Menu)
+> *A silent state change outside the user's immediate focal point (e.g., a top-right cart badge ticking `0 -> 1` after tapping `+` at the bottom) often goes completely unseen.*
+
+- **Proposed Cue Menu (choose the lightest cue that fits your surface):**
+  - **Inline confirmation:** Morph the clicked button briefly (`Add -> Added` for `~1.2s`) right where the user's eye already rests.
+  - **Subtle target pulse:** Apply a single `160–220ms` scale/highlight pulse on the distant badge or counter.
+  - **Scoped toast (`role="status"`):** Pair with an Undo or View link when the mutation moves an item off-screen.
+
+---
+
+### 14. Honest Labor Illusion (Transparent Real Waits)
+> *During unavoidable multi-second operations (`>1s` AI reasoning, search fan-out, payment verification), exposing real intermediate progress builds trust far better than a mute spinner.*
+
+- **Rule:** Stream real backend/pipeline milestones (`"Searching flights..."`, `"Checking availability..."`, `"Verifying payment..."`) so the user sees genuine work happening.
+- **Honesty Guardrail:** **Never** inject artificial `setTimeout` delays or fake progress steps to manufacture an illusion of work. If an operation finishes in `80ms`, show the result in `80ms`.
+
+---
+
 ## 2. The 8 Design Foundations
 
 Great interfaces balance human needs for **safety/predictability**, **understanding**, **achievement**, and **joy** across eight foundational pillars:
@@ -167,7 +185,15 @@ Match visual urgency to the exact semantic category—never use the same toast o
 
 ---
 
-## 4. Additive Subtraction Critique & Zero-Tutorial Signifiers
+## 4. State-Machine First, Additive Subtraction & Signifiers
+
+### State-Machine First (Pre-Code Discipline)
+Before writing JSX/CSS for any non-trivial view or widget, define its **5 core states** and edge data up front so error/empty/loading states are never bolted on as afterthoughts:
+1. **Empty:** Plain-language reason + 1 direct recovery CTA.
+2. **Loading:** Layout-matched skeleton or real milestone stream (`>400ms` threshold).
+3. **Populated:** Real-world data including edge cases (long names, missing avatars, `0` values, overflow).
+4. **Error + Retry:** Specific inline message + non-destructive retry preserving user input.
+5. **In-Flight / Optimistic:** Immediate local state + disabled double-submit lock + rollback on failure.
 
 ### The Additive Subtraction Pass
 Before shipping any screen, run a 60-second **Additive Subtraction** audit:
@@ -189,7 +215,14 @@ Rely on self-evident physical affordances rather than multi-step tooltip tours t
 - **Specific, Quiet Copy:** Headlines state clearly what the view or product does.
 - **No Exclamation Marks or Greeting Banners:** Ban `Welcome back, Alex! 👋` and `Success!!`. Title views by their real context (`October 2026`, `Production Deployments`, `Billing & Usage`).
 - **No Trailing Periods on UI Controls:** Headings, buttons, badges, nav items, and single-phrase tooltips end without a period. Keep periods only on multi-sentence body paragraphs.
-- **Ban AI Hype Vocabulary:** Never write *Supercharge*, *Unleash*, *Unlock*, *Seamless*, *Revolutionize*, *Game-changing*, *Next-gen*, *Magic*, or slap *AI-Powered* onto every label.
+- **Ban AI Hype Vocabulary & 2nd-Gen Copy Clichés:**
+  - Avoid *Supercharge*, *Unleash*, *Unlock*, *Seamless*, *Revolutionize*, *Game-changing*, *Next-gen*, *Magic*, or slapping *AI-Powered* onto every label.
+  - **No Fabricated Vanity Stats:** Never invent fake social proof or unverified metrics (`10x faster`, `99.99% uptime`, `12K+ teams`) as filler copy.
+  - **Vary Copy Cadence:** Avoid stacking staccato two-word AI punchlines (*"Less noise. More signal. Zero friction."*) or repetitive dot-separated triads (*"Design · Build · Ship"*) across every section—write natural, domain-specific prose.
+- **Settings & User-Agency Checklist (Account / Preferences Surfaces):**
+  - Offer **granular per-category notification toggles** rather than all-or-nothing opt-outs.
+  - Provide self-service **Export my data** and **Delete account** (paired with type-to-confirm; see [04-components-and-microinteractions.md](04-components-and-microinteractions.md)).
+  - Surface a **copyable app version / build number** for effortless bug reports.
 - **Plausible Data & Comparative Deltas:**
   - Every metric change states what it compares against (`+12.4% vs last 30 days` or `3 fewer incidents vs last week`, never a bare `+12%`).
   - Sample data uses realistic names, timestamps, and domain figures formatted consistently (`$48,210` and `$124,860`, never mixing `$48,210` with `$124,860.40`, and never `[X]`, `Foo Bar`, or `123,456`).

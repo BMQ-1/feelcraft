@@ -195,17 +195,18 @@ const ANTI_PATTERNS = [
   { id: 'scale-zero-entrance', severity: 'error', name: 'Cartoonish `scale(0)` / `scale-0` Entrance', regex: /\bscale-0\b|transform:\s*scale\(0\)/g, fix: 'Start entrances from `scale(0.95)` or `scale(0.97)` with `opacity: 0`, never from `scale(0)`.' },
 
   // Aesthetic / contextual advisories (0 score penalty; review against product direction)
-  { id: 'ai-gradient-text', severity: 'advisory', name: 'AI Slop Gradient Text (`bg-clip-text text-transparent` / CSS `background-clip: text`)', regex: /\bbg-clip-text\b[^;\n]*\btext-transparent\b|\btext-transparent\b[^;\n]*\bbg-clip-text\b|-webkit-text-fill-color:\s*transparent/g, fix: 'Use solid primary ink from your color ramp instead of gradient text (unless brand-intentional).' },
-  { id: 'ai-purple-gradient', severity: 'advisory', name: 'AI Slop Multi-Stop Purple/Indigo/Cyan Surface Gradient', regex: /\bfrom-(purple|indigo|violet|fuchsia)-\d00\s+(via-[^\s]+\s+)?to-(cyan|pink|blue|purple|indigo)-\d00\b/g, fix: 'Replace default hue-to-hue gradients with stepped luminance surfaces and 1px hairlines (unless explicitly required by brand).' },
-  { id: 'ai-chatgpt-green-slop', severity: 'advisory', name: 'AI Slop Emerald/Lime-to-Cyan Multi-Stop Gradient', regex: /\bfrom-(emerald|teal|lime)-[23456]00\s+(via-[^\s]+\s+)?to-(teal|cyan|emerald|lime)-[23456]00\b/gi, fix: 'Reserve green for semantic success/positive states or intentional brand tokens rather than generic multi-stop neon gradients.' },
-  { id: 'ai-neon-glow', severity: 'advisory', name: 'Colored Neon Shadow / Glow (`shadow-*-500/...`)', regex: /\bshadow-(purple|indigo|violet|fuchsia|cyan|pink|emerald|teal)-[456]00\/[3456789]0\b/g, fix: 'Use luminance steps on dark themes and soft neutral shadows on light themes.' },
-  { id: 'ui-emoji-slop', severity: 'advisory', name: 'Decorative Emoji in Code / UI Chrome (`✨ 🚀 👋 🔥`)', regex: /[✨🚀👋🔥⚡💡🎉]/g, fix: 'Replace decorative emoji in UI chrome with a consistent 16-18px line-icon set (1.5px stroke).' },
-  { id: 'muddy-disabled-accent', severity: 'advisory', name: 'Muddy Half-Opacity Disabled Control (`disabled:opacity-40/50`)', regex: /\bdisabled:opacity-[345]0\b|:disabled\s*\{[^}\n]*opacity:\s*0\.[345]\b/g, fix: 'Use neutral raised surface (--fc-bg-raised) + muted ink (--fc-ink-muted) on disabled primary buttons.' },
-  { id: 'tracked-uppercase', severity: 'advisory', name: 'Wide-Tracked Uppercase Label (`uppercase tracking-widest`)', regex: /\buppercase\s+tracking-widest\b|\btracking-widest\s+uppercase\b/g, fix: 'Prefer sentence case for UI labels unless part of an intentional editorial/Swiss typographic system.' },
-  { id: 'ai-hype-copy', severity: 'advisory', name: 'AI Hype Copy (`Supercharge`, `Unleash`, `Revolutionize`, `Game-changing`)', regex: /\b(supercharge|unleash|revolutionize|game-changing)\b/gi, fix: 'Write plain, specific product copy stating what the feature actually does.' },
-  { id: 'mobile-100dvh-jump', severity: 'advisory', name: 'Potential Mobile Address-Bar Jump (`100dvh` / `h-dvh`)', regex: /\b100dvh\b|\b(min-)?h-dvh\b/g, fix: 'Prefer `100svh` (`h-svh` / `min-h-svh`) for static full-screen hero sections; keep `100dvh` only for intentional sticky-composer/chat shells.' },
-  { id: 'hover-scale-blur', severity: 'advisory', name: 'Hover Scale or Sub-Pixel Translate (May Cause GPU Text Blur)', regex: /\bhover:scale-105\b|-translate-x-1\/2\s+-translate-y-1\/2|translate\(-50%,\s*-50%\)/g, fix: 'Avoid scaling text-heavy cards on hover or centering text via translate(-50%,-50%); use Flexbox/Grid centering.' },
-  { id: 'slow-duration', severity: 'advisory', name: 'UI Animation Duration > 350ms', regex: /\bduration-(500|700|1000)\b|transition(?:-duration)?:\s*[^;\n]*\b([4-9]\d\d|\d{4,})ms\b|transition(?:-duration)?:\s*[^;\n]*\b(0\.[4-9]|[1-9](\.\d+)?)s\b/g, fix: 'Keep functional UI transitions under 300ms (150-260ms); longer durations are fine for intentional editorial reveals or opacity fades.' }
+  { id: 'ai-gradient-text', severity: 'advisory', aesthetic: true, name: 'AI Slop Gradient Text (`bg-clip-text text-transparent` / CSS `background-clip: text`)', regex: /\bbg-clip-text\b[^;\n]*\btext-transparent\b|\btext-transparent\b[^;\n]*\bbg-clip-text\b|-webkit-text-fill-color:\s*transparent/g, fix: 'Use solid primary ink from your color ramp instead of gradient text (unless brand-intentional).' },
+  { id: 'ai-purple-gradient', severity: 'advisory', aesthetic: true, name: 'AI Slop Multi-Stop Purple/Indigo/Cyan Surface Gradient', regex: /\bfrom-(purple|indigo|violet|fuchsia)-\d00\s+(via-[^\s]+\s+)?to-(cyan|pink|blue|purple|indigo)-\d00\b/g, fix: 'Replace default hue-to-hue gradients with stepped luminance surfaces and 1px hairlines (unless explicitly required by brand).' },
+  { id: 'ai-chatgpt-green-slop', severity: 'advisory', aesthetic: true, name: 'AI Slop Emerald/Lime-to-Cyan Multi-Stop Gradient', regex: /\bfrom-(emerald|teal|lime)-[23456]00\s+(via-[^\s]+\s+)?to-(teal|cyan|emerald|lime)-[23456]00\b/gi, fix: 'Reserve green for semantic success/positive states or intentional brand tokens rather than generic multi-stop neon gradients.' },
+  { id: 'ai-neon-glow', severity: 'advisory', aesthetic: true, name: 'Colored Neon Shadow / Glow (`shadow-*-500/...`)', regex: /\bshadow-(purple|indigo|violet|fuchsia|cyan|pink|emerald|teal)-[456]00\/[3456789]0\b/g, fix: 'Use luminance steps on dark themes and soft neutral shadows on light themes.' },
+  { id: 'ui-emoji-slop', severity: 'advisory', aesthetic: true, name: 'Decorative Emoji in Code / UI Chrome (`✨ 🚀 👋 🔥`)', regex: /[✨🚀👋🔥⚡💡🎉]/g, fix: 'Replace decorative emoji in UI chrome with a consistent 16-18px line-icon set (1.5px stroke).' },
+  { id: 'muddy-disabled-accent', severity: 'advisory', aesthetic: true, name: 'Muddy Half-Opacity Disabled Control (`disabled:opacity-40/50`)', regex: /\bdisabled:opacity-[345]0\b|:disabled\s*\{[^}\n]*opacity:\s*0\.[345]\b/g, fix: 'Use neutral raised surface (--fc-bg-raised) + muted ink (--fc-ink-muted) on disabled primary buttons.' },
+  { id: 'tracked-uppercase', severity: 'advisory', aesthetic: true, name: 'Wide-Tracked Uppercase Label (`uppercase tracking-widest`)', regex: /\buppercase\s+tracking-widest\b|\btracking-widest\s+uppercase\b/g, fix: 'Prefer sentence case for UI labels unless part of an intentional editorial/Swiss typographic system.' },
+  { id: 'ai-hype-copy', severity: 'advisory', aesthetic: true, name: 'AI Hype Copy (`Supercharge`, `Unleash`, `Revolutionize`, `Game-changing`)', regex: /\b(supercharge|unleash|revolutionize|game-changing)\b/gi, fix: 'Write plain, specific product copy stating what the feature actually does.' },
+  { id: 'decorative-pulse-dot', severity: 'advisory', aesthetic: true, name: 'Decorative Pulsing Green Status Dot (`animate-pulse` on tiny green/emerald dot)', regex: /(?=.*\banimate-pulse\b)(?=.*\brounded-full\b)(?=.*\b(w-1\.5|w-2|w-2\.5|h-1\.5|h-2|h-2\.5|size-1\.5|size-2|size-2\.5)\b)(?=.*\bbg-(green|emerald)-[3456]00\b).*/g, fix: 'Reserve pulsing status dots for genuinely live telemetry/connections; use a static badge for marketing copy.' },
+  { id: 'mobile-100dvh-jump', severity: 'advisory', aesthetic: false, name: 'Potential Mobile Address-Bar Jump (`100dvh` / `h-dvh`)', regex: /\b100dvh\b|\b(min-)?h-dvh\b/g, fix: 'Prefer `100svh` (`h-svh` / `min-h-svh`) for static full-screen hero sections; keep `100dvh` only for intentional sticky-composer/chat shells.' },
+  { id: 'hover-scale-blur', severity: 'advisory', aesthetic: false, name: 'Hover Scale or Sub-Pixel Translate (May Cause GPU Text Blur)', regex: /\bhover:scale-105\b|-translate-x-1\/2\s+-translate-y-1\/2|translate\(-50%,\s*-50%\)/g, fix: 'Avoid scaling text-heavy cards on hover or centering text via translate(-50%,-50%); use Flexbox/Grid centering.' },
+  { id: 'slow-duration', severity: 'advisory', aesthetic: false, name: 'UI Animation Duration > 350ms', regex: /\bduration-(500|700|1000)\b|transition(?:-duration)?:\s*[^;\n]*\b([4-9]\d\d|\d{4,})ms\b|transition(?:-duration)?:\s*[^;\n]*\b(0\.[4-9]|[1-9](\.\d+)?)s\b/g, fix: 'Keep functional UI transitions under 300ms (150-260ms); longer durations are fine for intentional editorial reveals or opacity fades.' }
 ];
 
 const files = walk(targetDir);
@@ -251,6 +252,7 @@ for (const file of files) {
         const finding = {
           ruleId: anti.id,
           severity: anti.severity,
+          aesthetic: Boolean(anti.aesthetic),
           rule: anti.name,
           file: path.relative(targetDir, file),
           line: idx + 1,
@@ -282,6 +284,12 @@ const violationPenalty = nonEmptyCodeFiles === 0
 
 const netScore = Math.max(0, rawCoverage - violationPenalty);
 
+const aestheticAdvisoryRules = Array.from(new Set(advisories.filter(a => a.aesthetic).map(a => a.ruleId)));
+const slopStackDetected = aestheticAdvisoryRules.length >= 3;
+const slopStackRecommendation = slopStackDetected
+  ? `Slop Stack Detected (${aestheticAdvisoryRules.length} tells): run Strip -> Anchor -> Vary instead of incremental polish`
+  : null;
+
 if (jsonMode) {
   console.log(JSON.stringify({
     targetDir,
@@ -296,6 +304,12 @@ if (jsonMode) {
     violationCount: errors.length,
     violationPenaltyPercent: violationPenalty,
     scorePercent: netScore,
+    slopStack: {
+      detected: slopStackDetected,
+      distinctTells: aestheticAdvisoryRules.length,
+      rules: aestheticAdvisoryRules,
+      recommendation: slopStackRecommendation
+    },
     signals: SIGNALS.map(s => ({
       id: s.id,
       name: s.name,
@@ -349,4 +363,9 @@ if (advisories.length > 0) {
   if (advisories.length > 15) {
     console.log(`  ...and ${advisories.length - 15} more.`);
   }
+}
+
+if (slopStackDetected) {
+  console.log(`\n[SLOP-STACKING SUMMARY] ${slopStackRecommendation}`);
+  console.log(`  Distinct aesthetic tells (${aestheticAdvisoryRules.length}): ${aestheticAdvisoryRules.join(', ')} (0% score penalty).`);
 }

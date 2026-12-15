@@ -68,6 +68,9 @@
   --fc-glass-bg:         rgba(255, 255, 255, 0.65);
   --fc-glass-border:     rgba(20, 21, 24, 0.10);
   --fc-glass-highlight:  inset 0 1px 0 rgba(255, 255, 255, 0.65);
+
+  /* 5c. Layout Anchor Offset Token (v2.1) */
+  --fc-header-h:         64px;
 }
 
 /* Dark Mode — Graphite Luminance Ramp (Depth from Surface Steps, Not Shadows) */
@@ -915,4 +918,22 @@ html.fc-theme-crossfade .fc-option-card {
 .fc-kbd-nav [role="option"],
 .fc-kbd-nav [data-selected="true"] {
   transition: none !important;
+}
+
+/* I. Sticky-Header Hash Anchor Offset (v2.1 — prevents fixed nav overlapping targets) */
+[id].fc-anchor,
+.fc-anchor-target {
+  scroll-margin-top: calc(var(--fc-header-h, 64px) + 24px);
+}
+
+/* J. Horizontal Carousel Scroll Snap (v2.1 — lands cleanly on whole cards) */
+.fc-snap-x {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+.fc-snap-item {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
 }

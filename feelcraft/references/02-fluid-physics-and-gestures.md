@@ -167,3 +167,14 @@ export function rubberBandApple(overshoot: number, dimension: number, coeff = 0.
    - **Mode B — Synchronized `.fc-theme-crossfade` (`switchThemeCrossfade`, `~320ms`):** Temporary transition class removed after completion so steady-state hovers stay crisp.
    - **Mode C — Radial Origin-Ripple (`switchThemeRipple`, `~440ms`):** Captures pointer `(x, y)` and farthest corner radius into `--fc-vt-x`, `--fc-vt-y`, `--fc-vt-r` for `document.startViewTransition`. Always falls back to Mode A when unsupported or `prefers-reduced-motion: reduce`.
 5. **Tooltip Skip-Delay Warmup (`tooltipWarmup`):** Delay the **first** tooltip `400ms`; once warm, show adjacent tooltips with **`0ms` delay and zero entrance animation**.
+6. **Zero Dark-Mode FOUC (4-Line Blocking `<head>` Theme Init):** Never wait for client JS hydration to apply `.dark` — run a tiny synchronous script in `<head>` before stylesheets paint so dark-mode users never see a white flash:
+   ```html
+   <script>
+     try {
+       const t = localStorage.getItem('theme');
+       if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches))
+         document.documentElement.classList.add('dark');
+     } catch {}
+   </script>
+   ```
+7. **Carousel Scroll Snap (`.fc-snap-x` / `.fc-snap-item`):** Paginated horizontal carousels and card strips must land cleanly on a whole card — never half-clipped between two cards. Use native CSS scroll snapping (`scroll-snap-type: x mandatory; scroll-snap-align: start;`) or pair custom drag carousels with `projectMomentum(v, 0.998)` to snap to the nearest whole card index.

@@ -109,17 +109,54 @@ export function useSafeTriangleSubmenu(
 }
 
 /* ============================================================================
- * 2. ONE-TIME CODE (OTP) INPUT WITH POSTEL PASTE-SPLIT & AUTO-SUBMIT
+ * 2. ONE-TIME CODE (OTP) INPUT WITH POSTEL PASTE-SPLIT, OPTIONAL AUTO-SUBMIT
+ *    (WITH IN-FLIGHT LOCK + INVALID RESET) & OPTIONAL VISUAL GROUPING
  * ========================================================================== */
 export function OtpInput({
   length = 6,
   onComplete,
+  autoSubmit = true,
+  groupAfter,
+  onInvalidCode,
 }: {
   length?: number;
-  onComplete: (code: string) => void;
+  onComplete: (code: string) => void | boolean | Promise<void | boolean>;
+  autoSubmit?: boolean;
+  /** Optional Pattern Menu grouping (e.g. `3` for 3+3; omit for uniform cells). */
+  groupAfter?: number;
+  onInvalidCode?: () => void;
 }) {
   const [digits, setDigits] = useState<string[]>(Array(length).fill(''));
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const submittingRef = useRef(false);
   const inputsRef = useRef<Array<HTMLInputElement | null>>([]);
+
+  const clearAndRefocus = useCallback(() => {
+    setDigits(Array(length).fill(''));
+    inputsRef.current[0]?.focus();
+  }, [length]);
+
+  const triggerComplete = useCallback(
+    async (code: string) => {
+      if (submittingRef.current) return;
+      submittingRef.current = true;
+      setIsSubmitting(true);
+      try {
+        const result = await onComplete(code);
+        if (result === false) {
+          onInvalidCode?.();
+          clearAndRefocus();
+        }
+      } catch {
+        onInvalidCode?.();
+        clearAndRefocus();
+      } finally {
+        submittingRef.current = false;
+        setIsSubmitting(false);
+      }
+    },
+    [onComplete, onInvalidCode, clearAndRefocus]
+  );
 
   const updateDigits = (next: string[], focusIndex?: number) => {
     setDigits(next);
@@ -127,12 +164,13 @@ export function OtpInput({
       inputsRef.current[focusIndex]?.focus();
     }
     const joined = next.join('');
-    if (joined.length === length && next.every(Boolean)) {
-      onComplete(joined);
+    if (autoSubmit && joined.length === length && next.every(Boolean)) {
+      void triggerComplete(joined);
     }
   };
 
   const handleChange = (index: number, raw: string) => {
+    if (submittingRef.current) return;
     // Allow clearing via mobile soft-keyboard deletion or text selection
     if (raw === '') {
       const next = [...digits];
@@ -161,6 +199,7 @@ export function OtpInput({
   };
 
   const handleKeyDown = (index: number, e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (submittingRef.current) return;
     if (e.key === 'Backspace') {
       e.preventDefault();
       const next = [...digits];
@@ -180,6 +219,7 @@ export function OtpInput({
 
   const handlePaste = (index: number, e: React.ClipboardEvent<HTMLInputElement>) => {
     e.preventDefault();
+    if (submittingRef.current) return;
     const pasted = e.clipboardData.getData('text').replace(/\D/g, '');
     if (!pasted) return;
     const next = [...digits];
@@ -192,31 +232,45 @@ export function OtpInput({
   };
 
   return (
-    <div className="flex items-center gap-2" role="group" aria-label="One-time verification code">
+    <div
+      className="flex items-center gap-2"
+      role="group"
+      aria-label="One-time verification code"
+      aria-busy={isSubmitting || undefined}
+    >
       {digits.map((digit, i) => (
-        <input
-          key={i}
-          ref={el => { inputsRef.current[i] = el; }}
-          type="text"
-          inputMode="numeric"
-          autoComplete={i === 0 ? 'one-time-code' : 'off'}
-          pattern="\d*"
-          maxLength={length}
-          value={digit}
-          onChange={e => handleChange(i, e.target.value)}
-          onKeyDown={e => handleKeyDown(i, e)}
-          onPaste={e => handlePaste(i, e)}
-          className="w-11 h-12 text-center text-lg font-medium tabular-nums rounded-lg border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fc-accent)]"
-        />
+        <React.Fragment key={i}>
+          {typeof groupAfter === 'number' && groupAfter > 0 && i === groupAfter && (
+            <span aria-hidden="true" className="px-1 text-current opacity-40 select-none">
+              –
+            </span>
+          )}
+          <input
+            ref={el => { inputsRef.current[i] = el; }}
+            type="text"
+            inputMode="numeric"
+            autoComplete={i === 0 ? 'one-time-code' : 'off'}
+            pattern="\d*"
+            maxLength={length}
+            disabled={isSubmitting}
+            value={digit}
+            onChange={e => handleChange(i, e.target.value)}
+            onKeyDown={e => handleKeyDown(i, e)}
+            onPaste={e => handlePaste(i, e)}
+            className="w-11 h-12 text-center text-lg font-medium tabular-nums rounded-lg border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fc-accent)]"
+          />
+        </React.Fragment>
       ))}
     </div>
   );
 }
 
 /* ============================================================================
- * 3. OPTIMISTIC UNDO TOAST MANAGER WITH `pagehide`/`beforeunload` FLUSH & IDEMPOTENCY KEY
- * Ensures deferred destructive mutations stay undoable across tab switches during
- * the 5-second grace window while still flushing via keepalive if the page unloads.
+ * 3. OPTIMISTIC UNDO TOAST MANAGER WITH PAUSE/RESUME, `pagehide`/`beforeunload`
+ *    KEEPALIVE FLUSH & IDEMPOTENCY KEY
+ * Pauses remaining countdown on `:hover`, `:focus-within`, and `document.hidden`
+ * (switching tabs preserves the 5s undo grace window) while flushing via
+ * `keepalive: true` on actual page unload (`pagehide` / `beforeunload`).
  * ========================================================================== */
 export interface PendingUndoMutation {
   idempotencyKey: string;
@@ -226,18 +280,35 @@ export interface PendingUndoMutation {
   rollbackUI: () => void;
 }
 
+interface PendingUndoEntry {
+  timer: ReturnType<typeof setTimeout> | null;
+  remainingMs: number;
+  startedAt: number | null;
+  paused: boolean;
+  task: PendingUndoMutation;
+}
+
 export class UndoMutationQueue {
-  private pending = new Map<string, { timer: ReturnType<typeof setTimeout>; task: PendingUndoMutation }>();
+  private pending = new Map<string, PendingUndoEntry>();
 
   constructor() {
     if (typeof window !== 'undefined') {
       const flush = () => {
         void this.flushAllKeepalive();
       };
-      // Only flush on actual page unload/termination, NEVER on `visibilitychange`
-      // (switching tabs or Cmd+Tab must preserve the 5-second Undo grace window).
+      // Only flush on actual page unload/termination, NEVER on `visibilitychange`.
       window.addEventListener('pagehide', flush);
       window.addEventListener('beforeunload', flush);
+    }
+    if (typeof document !== 'undefined') {
+      // Switching tabs pauses countdowns instead of flushing or expiring silently.
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          this.pause();
+        } else {
+          this.resume();
+        }
+      });
     }
   }
 
@@ -245,29 +316,84 @@ export class UndoMutationQueue {
     return key ? this.pending.has(key) : this.pending.size > 0;
   }
 
+  private armTimer(key: string, entry: PendingUndoEntry): void {
+    if (entry.timer !== null) clearTimeout(entry.timer);
+    if (entry.remainingMs <= 0) {
+      entry.timer = null;
+      entry.startedAt = null;
+      void this.commit(key);
+      return;
+    }
+    entry.startedAt = Date.now();
+    entry.paused = false;
+    entry.timer = setTimeout(() => {
+      void this.commit(key);
+    }, entry.remainingMs);
+  }
+
+  /** Pause a single undo timer (e.g. on toast `:hover`/`:focus-within`) or all timers. */
+  pause(key?: string): void {
+    const keys = key ? [key] : Array.from(this.pending.keys());
+    const now = Date.now();
+    for (const k of keys) {
+      const entry = this.pending.get(k);
+      if (!entry || entry.paused) continue;
+      if (entry.timer !== null) {
+        clearTimeout(entry.timer);
+        entry.timer = null;
+      }
+      if (entry.startedAt !== null) {
+        entry.remainingMs = Math.max(0, entry.remainingMs - (now - entry.startedAt));
+        entry.startedAt = null;
+      }
+      entry.paused = true;
+    }
+  }
+
+  /** Resume a paused undo timer (or all paused timers) with its remaining grace time. */
+  resume(key?: string): void {
+    if (typeof document !== 'undefined' && document.hidden) return;
+    const keys = key ? [key] : Array.from(this.pending.keys());
+    for (const k of keys) {
+      const entry = this.pending.get(k);
+      if (!entry || !entry.paused) continue;
+      this.armTimer(k, entry);
+    }
+  }
+
   schedule(task: PendingUndoMutation, graceMs = 5000): () => void {
     const existing = this.pending.get(task.idempotencyKey);
-    if (existing) clearTimeout(existing.timer);
+    if (existing && existing.timer !== null) clearTimeout(existing.timer);
 
-    const timer = setTimeout(() => {
-      void this.commit(task.idempotencyKey);
-    }, graceMs);
+    const entry: PendingUndoEntry = {
+      timer: null,
+      remainingMs: Math.max(0, graceMs),
+      startedAt: null,
+      paused: false,
+      task,
+    };
+    this.pending.set(task.idempotencyKey, entry);
 
-    this.pending.set(task.idempotencyKey, { timer, task });
+    if (typeof document !== 'undefined' && document.hidden) {
+      entry.paused = true;
+    } else {
+      this.armTimer(task.idempotencyKey, entry);
+    }
 
     // Return the `undo()` handler for the toast button
     return () => {
-      const entry = this.pending.get(task.idempotencyKey);
-      if (!entry) return;
-      clearTimeout(entry.timer);
+      const current = this.pending.get(task.idempotencyKey);
+      if (!current) return;
+      if (current.timer !== null) clearTimeout(current.timer);
       this.pending.delete(task.idempotencyKey);
-      entry.task.rollbackUI();
+      current.task.rollbackUI();
     };
   }
 
   private async commit(key: string): Promise<void> {
     const entry = this.pending.get(key);
     if (!entry) return;
+    if (entry.timer !== null) clearTimeout(entry.timer);
     this.pending.delete(key);
     const { task } = entry;
     try {
@@ -287,9 +413,10 @@ export class UndoMutationQueue {
 
   async flushAllKeepalive(): Promise<void> {
     const deliveries: Promise<void>[] = [];
-    for (const [key, { timer, task }] of this.pending.entries()) {
-      clearTimeout(timer);
+    for (const [key, entry] of this.pending.entries()) {
+      if (entry.timer !== null) clearTimeout(entry.timer);
       this.pending.delete(key);
+      const { task } = entry;
       const delivery = fetch(task.commitUrl, {
         method: task.method ?? 'DELETE',
         keepalive: true,

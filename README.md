@@ -14,7 +14,7 @@
 </p>
 
 <p>
-  <code>v2.0.0</code> &nbsp;&middot;&nbsp;
+  <code>v2.1.0</code> &nbsp;&middot;&nbsp;
   <code>MIT</code> &nbsp;&middot;&nbsp;
   <code>WCAG 2.2 AA</code> &nbsp;&middot;&nbsp;
   <code>Zero Dependencies</code> &nbsp;&middot;&nbsp;
@@ -35,17 +35,17 @@
   <img src="./assets/divider-kinematic.svg" width="100%" alt="" />
 </p>
 
-## Why Feelcraft v2.0
+## Why Feelcraft v2.1
 
-Most UI prompts either dump vague aesthetic advice or force one rigid house style onto every product. Feelcraft separates **non-negotiable engineering &amp; accessibility standards** from **overrideable greenfield defaults** — so it never fights an established brand, design system, or editorial direction.
+Most UI prompts either dump vague aesthetic advice or force one rigid house style onto every product. Feelcraft separates **non-negotiable functional invariants** from **proposed visual pattern menus** — and pairs **Strip → Anchor → Vary** with a **Slop-vs-Brand Gate (Rule of 3)** so it never fights a real brand or falls into one repetitive AI template.
 
-| Universal Engineering Guardrails (Always Enforced) | Flexible Greenfield Defaults (Overrideable by Brand) |
+| Functional Invariants (Always Enforced) | Proposed Pattern Menus (Flexible Options) |
 | :--- | :--- |
-| **WCAG 2.2 AA Contrast &amp; Use of Color** (`>= 4.5:1` normal, `>= 3.0:1` large; never color alone) | **Same-Hue Neutral Ramps** (`Graphite`, `Warm Stone`, `Deep Ink`) when no brand tokens exist |
-| **3 Independent A11y Media Queries** (`prefers-reduced-motion`, `prefers-reduced-transparency`, `prefers-contrast`) | **Single-Accent Budget** &amp; stepped luminance depth (honors green, purple, or playful brands) |
-| **Motor Ergonomics &amp; Touch Parity** (`>= 44×44px` touch / `36×36px` desktop, `:focus-visible`, `@media (hover: hover)`) | **Typography Weights** (`400–600` for dense `Operate` UI; `700–800` for editorial/display) |
-| **Interruptible Fluid Physics** (`< 300ms` compositor transitions, `grabOffset`, Apple momentum projection) | **Surface Mode &amp; Kinetic Motifs** (`Operate` quiet precision vs. `Showcase` focal craft) |
-| **Forgiving Inputs &amp; Safe Mutations** (Postel/Tesler inputs, `0ms` optimistic UI, `pagehide`/`beforeunload` undo flush) | **Lightweight `DESIGN.md` Extraction** (optional for multi-screen greenfield builds; skipped on tweaks) |
+| **WCAG 2.2 AA Contrast &amp; Use of Color** (`>= 4.5:1` normal, `>= 3.0:1` large; never color alone) | **Strip → Anchor → Vary** (1-line Domain Thesis locking Surface, Type, Density &amp; 1 Accent) |
+| **3 Independent A11y Media Queries** (`prefers-reduced-motion`, `prefers-reduced-transparency`, `prefers-contrast`) | **Slop-vs-Brand Gate (Rule of 3)** (one cliché can be brand; stacking 3+ triggers Strip &amp; Re-Anchor) |
+| **Motor Ergonomics &amp; Touch Parity** (`>= 44×44px` touch / `36×36px` desktop, `:focus-visible`, `@media (hover: hover)`) | **State-Machine First** (`Empty`, `Loading`, `Populated`, `Error+Retry`, `In-Flight` defined before UI code) |
+| **Interruptible Fluid Physics &amp; Zero-FOUC Theme** (`< 300ms` compositor, `grabOffset`, `scroll-snap-type`, blocking `<head>` theme init) | **Proposed Pattern Menus** (OTP `3+3` vs `6` uniform vs single spaced; `Outer >= 2× Inner` heuristic; Change Blindness cues) |
+| **Semantic Forms &amp; Safe Mutations** (`<form onSubmit>`, `enterkeyhint`, persistent labels, `scroll-margin-top`, pause Toast/Undo on hover/focus/`document.hidden`) | **Honest UI &amp; Brand Precedence** (no fake live dots or vanity stats; honors existing `DESIGN.md` / editorial / playful brands) |
 
 <p align="center">
   <img src="./assets/divider-contour.svg" width="100%" alt="" />
@@ -161,7 +161,7 @@ Core `Operate` tokens and primitives stay lean and cleanly separated from option
 
 | File | Layer | Contents |
 | :--- | :--- | :--- |
-| [feelcraft/SKILL.md](./feelcraft/SKILL.md) | Entry | 3-Tier Fast Path, 6-Pass workflow, Use-Case Routing Table, 11 LLM API-Trap Guardrails &amp; 25-row Quick Reference |
+| [feelcraft/SKILL.md](./feelcraft/SKILL.md) | Entry | 3-Tier Fast Path, Strip → Anchor → Vary, State-Machine First, 6-Pass workflow, 13 LLM API-Trap Guardrails &amp; 24-row Quick Reference |
 | [feelcraft/resources/feelcraft.css](./feelcraft/resources/feelcraft.css) | Core CSS | 43 `--fc-*` tokens, same-hue ramps, `.fc-glass`, `.fc-scroll-fade`, 3-query a11y, bleed nav, eased scrims, `100svh`, tactile inputs &amp; theme switches |
 | [feelcraft/resources/feelcraft-showcase.css](./feelcraft/resources/feelcraft-showcase.css) | Showcase CSS | Optional layer: directional hover wipe, async submit pill, rubber scrubber, artboard stage &amp; 6-wedge radial wheel |
 | [feelcraft/examples/feelcraft-primitives.tsx](./feelcraft/examples/feelcraft-primitives.tsx) | Core TSX | 22 exports: Safe Triangle, `OtpInput`, `UndoMutationQueue`, `projectMomentum`, `rubberBandApple`, `relativeSpringVelocity`, `createVelocityTracker`, `computeGrabOffset`, `useVelocityChrome`, `useHoldToConfirm` &amp; theme switchers |
@@ -180,7 +180,7 @@ Feelcraft ships two zero-dependency auditors designed to catch real accessibilit
 
 Scans plain CSS, CSS Modules, Tailwind v3/v4, React, Vue, Svelte, and HTML after stripping comments, and cleanly separates:
 - **Hard Errors (affect score):** Universal engineering &amp; accessibility bugs (`focus-ring-removed`, `transition-all`, `layout-animation`, `hover-only-trap`, `hover-font-weight`, `thin-small-text`, `animate-presence-sync`, `blocking-confirm`, `linear-spatial`, `scale-zero-entrance`).
-- **Advisory Hints (`0%` score penalty):** Contextual &amp; aesthetic leads (`100dvh`, `hover:scale-105`, `duration-500`, brand gradients/glows, tracked uppercase, emoji) reported for human judgment without tanking your score.
+- **Advisory Hints (`0%` score penalty):** Contextual, aesthetic, and **2nd-gen slop-stacking** leads (`100dvh`, `hover:scale-105`, `duration-500`, brand gradients/glows, tracked uppercase, emoji, fake pulsing green status dots) reported for human judgment without tanking your score.
 
 ```bash
 node feelcraft/scripts/audit-feelcraft.mjs /path/to/your/project
@@ -198,30 +198,31 @@ Inject [feelcraft/scripts/audit-dom-runtime.js](./feelcraft/scripts/audit-dom-ru
 ## Deep Dives
 
 <details>
-<summary>11 LLM API-Trap Guardrails (bugs AI coding agents repeatedly make)</summary>
+<summary>13 LLM API-Trap Guardrails (bugs AI coding agents repeatedly make)</summary>
 
 1. **Motion `damping` != Apple damping ratio** — In Motion/Framer Motion, `damping` is a raw physics coefficient; use `{ type: 'spring', bounce: 0, duration: 0.4 }` by default and `bounce: 0.2` only after a flick.
 2. **Momentum projection != `v² / (2a)`** — Use Apple's exponential decay `(v / 1000) * d / (1 - d)` (`d = 0.998`) to pick snap targets.
 3. **CSS transitions / `@keyframes` break mid-flight interruptibility** — Use velocity-carrying springs starting from the live presentation transform for gesture-driven UI.
 4. **Never snap dragged elements to pointer center** — Preserve `grabOffset = e.clientY - rect.top` with `setPointerCapture`.
-5. **Never flush undo queues on `visibilitychange`** — Flush `keepalive: true` commits only on `pagehide`/`beforeunload` and roll back UI on `!res.ok`.
+5. **Never flush undo queues on `visibilitychange`** — Pause timers when `document.hidden` / hovered / focused, flush `keepalive: true` commits only on `pagehide`/`beforeunload`, and roll back UI on `!res.ok`.
 6. **Never `scale()` dense small-text cards or shift hover `font-weight`** — Scaling `<= 13px` text blurs glyphs (image-only thumbnails are fine); `translate(-50%, -50%)` causes subpixel blur.
 7. **Reject accidental near-matches** — Adjacent widths, grays, radii, and `h1`/`h2` vs. body should be equal or clearly distinct (`>= 15%` / `>= 1.5×`).
 8. **Use `100svh` for scrollable mobile heroes (`100dvh` only for fixed app shells)** — Prevents address-bar scroll jump on landing pages while allowing pinned mobile chat/app shells.
 9. **Never animate arrow-key selection movement** — Set `transition: none` on keyboard-driven highlight moves in `Cmd+K` menus and listboxes.
 10. **Hover parent, move child (`.box:hover .box-inner`)** — Prevents hitbox flicker when translating elements on hover.
 11. **Use `AnimatePresence mode="popLayout"`, not `mode="sync"`** — Keeps in-place swaps layout-stable without jumping.
+12. **Never initialize dark mode only inside React `useEffect` / hydration** — Use a tiny blocking `<script>` in `<head>` before first paint to eliminate dark-mode reload flash (FOUC).
+13. **Never build forms with `<div>` + `<button onClick>` instead of `<form onSubmit>`** — Bare `<div>` wrappers silently break native `Enter`-to-submit and browser autofill semantics.
 
 </details>
 
 <details>
-<summary>What's new in Feelcraft v2.0.0</summary>
+<summary>What's new in Feelcraft v2.1.0</summary>
 
-- **Architecture &amp; Fast Path:** Reorganized into 6 zero-overlap blueprints (`01-`..`06-`), split Showcase CSS/TSX into dedicated optional files (`feelcraft-showcase.css`/`.tsx`), and added a **3-Tier Fast Path** + 6-surface Use-Case Routing Table in `SKILL.md`.
-- **Fluid Physics &amp; Gestures:** Added Apple spring presets, `projectMomentum(v, 0.998)`, dimension-aware `rubberBandApple`, `relativeSpringVelocity`, `createVelocityTracker`, `computeGrabOffset`, `useVelocityChrome`, and SSR guards across all helpers.
-- **Visual Hierarchy &amp; Optical Craft:** Added same-hue neutral gray discipline, `DESIGN.md` token extraction, 5 "No Accidental Near-Matches" rules, translucent glass + `mask-image` scroll fades, optical icon nudging, area-balanced logo strips, multi-stop eased scrims, negative-bleed active nav, `slashed-zero`, and `hanging-punctuation: first`.
-- **Production Components &amp; A11y:** Added Data Tables, Forms/Wizards (live password strength + 1s last-char peek, Tesler auto-derivation, explained disabled buttons), Overlays, Toast stacking, slide/type-to-confirm, E-Commerce/AI/Mobile surface checklists, WCAG 1.4.1 Use of Color, and 3 independent a11y media queries.
-- **Smarter, Quieter Auditors:** Upgraded `audit-feelcraft.mjs` with Hard Errors vs. `0%`-penalty Advisory Hints and frontend-file gating; upgraded `audit-dom-runtime.js` with modern CSS Color 4 (`oklch`/`color-mix`) parsing, mobile overflow, wrapped button, and thin-text checks.
+- **Slop-vs-Brand Gate (Rule of 3) &amp; Strip → Anchor → Vary:** Explicit separation of **Functional Invariants** from **Proposed Pattern Menus**, 1-line Domain Thesis anchoring, **State-Machine First** (5 states before UI code), and 2nd-gen AI-slop stacking detection (fake pulsing live dots, vanity stats, stacked template clichés).
+- **Real-World Coding Invariants:** Blocking `<head>` dark-mode init (zero FOUC), semantic `<form onSubmit>` + `enterkeyhint` focus chaining, persistent top labels, `UndoMutationQueue` pause on hover/focus/`document.hidden`, sticky-header `scroll-margin-top`, `scroll-snap-type` carousels, URL-addressable state, and `1200×630` `og:image`.
+- **UX &amp; Attention Additions:** `Outer >= 2× Inner` proximity heuristic, Change Blindness distant-update cues, Honest Labor Illusion milestones (never fake delays), OTP pattern menu (`3+3` vs `6` uniform vs single chunked + optional final-digit auto-submit), recent searches, and native share fallback.
+- **v2.0.0 Foundation:** 3-Tier Fast Path, 6 zero-overlap blueprints (`01-`..`06-`), split `feelcraft-showcase.css`/`.tsx`, Apple spring/momentum/rubber-band helpers, 3-query a11y, Hard Errors vs. `0%`-penalty Advisory Hints static auditor, modern CSS Color 4 DOM auditor, and zero-clone installers.
 
 </details>
 
