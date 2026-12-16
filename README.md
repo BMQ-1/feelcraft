@@ -14,7 +14,7 @@
 </p>
 
 <p>
-  <code>v2.3.0</code> &nbsp;&middot;&nbsp;
+  <code>v2.3.1</code> &nbsp;&middot;&nbsp;
   <code>MIT</code> &nbsp;&middot;&nbsp;
   <code>WCAG 2.2 AA</code> &nbsp;&middot;&nbsp;
   <code>Zero Dependencies</code> &nbsp;&middot;&nbsp;

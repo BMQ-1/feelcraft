@@ -96,6 +96,8 @@ Dense data tables fail when they jitter on sort, lose context on scroll, choke o
   - When a full-height sheet or modal opens over the primary workspace, push the background canvas subtly back and down (`transform: scale(0.96); border-radius: 14px; transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1)`) behind a dimmed scrim so spatial hierarchy feels physical.
   - Non-blocking panels and popovers use translucency/elevation and offset **without** a dimming scrim.
   - Under `prefers-reduced-motion: reduce`, skip the push-back scale and use a `180ms` opacity crossfade.
+- **Zero Dead-Pause Opening (Parallel Transition + Hydration):**
+  - Never `await fetch(...)` before opening a drawer, modal, or detail view (and never defer fetching/rendering until `onAnimationComplete`). Open immediately (`<= 100ms`) with already-known optimistic shell data (title, cover, counts) + same-bounds skeletons, and hydrate arriving content in parallel while the transition runs.
 
 ---
 
